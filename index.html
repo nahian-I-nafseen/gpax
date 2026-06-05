@@ -1,0 +1,4002 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <!-- ============================================================
+       META: Core document metadata
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="Official SSC GPA Calculator for Bangladesh Education Boards. Supports Science, Commerce, and Arts streams with verified grading rules." />
+  <meta name="keywords" content="SSC GPA, Bangladesh, GPA Calculator, Education Board, Secondary School Certificate" />
+  <meta name="author" content="GPA Calculator Bangladesh" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="English" />
+  <meta name="revisit-after" content="7 days" />
+
+  <!-- ============================================================
+       META: Open Graph / Twitter
+       ============================================================ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SSC GPA Calculator — Bangladesh" />
+  <meta property="og:description" content="Official grading scale. Verified rules. All 11 education boards." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SSC GPA Calculator — Bangladesh" />
+
+  <!-- ============================================================
+       META: Apple / iOS / iPadOS
+       ============================================================ -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="GPA Calculator" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="GPA Calculator" />
+  <meta name="msapplication-TileColor" content="#ffffff" />
+  <meta name="msapplication-tap-highlight" content="no" />
+
+  <title>GPA Calculator — SSC Bangladesh</title>
+
+  <!-- ============================================================
+       FAVICON
+       ============================================================ -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffffff' stroke='%231d1d1f' stroke-width='1.5'/><text x='16' y='22' font-family='Inter,sans-serif' font-size='15' font-weight='800' text-anchor='middle' fill='%231d1d1f'>G</text></svg>" />
+
+  <!-- ============================================================
+       EXTERNAL: Tailwind CSS
+       ============================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ============================================================
+       EXTERNAL: Fonts via fontsource CDN
+       ============================================================ -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-300-normal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-500-normal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-600-normal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-800-normal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-900-normal.css" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — APPLE-LIKE WHITE DOMINANCE
+
+       Color Hierarchy:
+       - WHITE (#ffffff): dominant, ~90% of visual area
+       - BLACK (#1d1d1f): text, borders, subtle emphasis
+       - ACCENT (#ff7a00): used sparingly for primary CTA only
+       - NEUTRAL GRAYS: for hierarchy
+       ============================================================ */
+    :root {
+      /* Color Palette — white dominant */
+      --c-bg: #ffffff;
+      --c-bg-soft: #fafafa;
+      --c-bg-mute: #f5f5f7;
+      --c-bg-elev: #ffffff;
+      --c-ink: #1d1d1f;
+      --c-ink-soft: #515154;
+      --c-ink-mute: #86868b;
+      --c-line: rgba(0, 0, 0, 0.06);
+      --c-line-strong: rgba(0, 0, 0, 0.12);
+      --c-line-emphasis: rgba(0, 0, 0, 0.2);
+
+      /* Accent — used sparingly for primary CTA */
+      --c-accent: #ff7a00;
+      --c-accent-hover: #e56d00;
+      --c-accent-soft: #fff4e8;
+      --c-accent-soft-2: #fff8f0;
+
+      /* Status */
+      --c-success: #34c759;
+      --c-success-soft: #f0faf3;
+      --c-danger: #ff3b30;
+      --c-danger-soft: #fff5f4;
+      --c-warning: #ff9500;
+      --c-warning-soft: #fff7e8;
+      --c-info: #007aff;
+      --c-info-soft: #f0f7ff;
+
+      /* Radius */
+      --r-xs: 6px;
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 18px;
+      --r-xl: 24px;
+      --r-2xl: 32px;
+      --r-full: 999px;
+
+      /* Elevation — subtle Apple-like */
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.03);
+      --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Typography */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'SF Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+
+      /* Touch */
+      --tap-min: 44px;
+    }
+
+    /* ============================================================
+       GLOBAL RESET
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      font-feature-settings: "cv11", "ss01";
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--c-ink);
+      background: var(--c-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-synthesis: none;
+      overflow-x: hidden;
+      min-height: 100vh;
+      letter-spacing: -0.011em;
+    }
+
+    body.scroll-locked { overflow: hidden; touch-action: none; }
+
+    img, svg { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+    button { cursor: pointer; border: 0; background: none; padding: 0; }
+    button:disabled { cursor: not-allowed; }
+    a { color: inherit; text-decoration: none; }
+
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 2px solid var(--c-ink);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* ============================================================
+       TYPOGRAPHY SCALE
+       ============================================================ */
+    .t-display { font-size: clamp(44px, 7vw, 80px); line-height: 1.02; font-weight: 800; letter-spacing: -0.035em; }
+    .t-h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+    .t-h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; }
+    .t-h3 { font-size: clamp(22px, 3vw, 28px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+    .t-h4 { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+    .t-body { font-size: 16px; line-height: 1.55; font-weight: 400; }
+    .t-body-sm { font-size: 14px; line-height: 1.5; font-weight: 400; }
+    .t-caption { font-size: 12px; line-height: 1.4; font-weight: 500; }
+    .t-label { font-size: 11px; line-height: 1.3; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .t-mono { font-family: var(--font-mono); font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+    /* ============================================================
+       TOPBAR — ultra minimal, white
+       ============================================================ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      padding: 0 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) { .topbar-inner { height: 56px; padding: 0 32px; } }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      color: var(--c-ink);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--c-bg);
+      color: var(--c-ink);
+      border: 1.5px solid var(--c-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 4px; }
+
+    .topbar-btn-icon {
+      width: var(--tap-min);
+      height: var(--tap-min);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--c-ink-soft);
+      transition: background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth);
+    }
+
+    .topbar-btn-icon:hover { background: var(--c-bg-mute); color: var(--c-ink); }
+
+    /* ============================================================
+       LANDING
+       ============================================================ */
+    .landing {
+      min-height: calc(100vh - 52px);
+      display: flex;
+      flex-direction: column;
+      background: var(--c-bg);
+      position: relative;
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 0 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) { .hero { padding: 120px 0 160px; } }
+
+    .hero-inner {
+      text-align: center;
+      max-width: 780px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--r-full);
+      background: var(--c-bg);
+      color: var(--c-ink-soft);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 28px;
+      border: 1px solid var(--c-line);
+    }
+
+    .hero-kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c-success); }
+
+    .hero-title { margin: 0 0 24px; color: var(--c-ink); }
+    .hero-sub {
+      color: var(--c-ink-soft);
+      font-size: 18px;
+      line-height: 1.5;
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+    @media (min-width: 768px) { .hero-sub { font-size: 20px; } }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-footnote {
+      margin-top: 56px;
+      color: var(--c-ink-mute);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-footnote span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Subtle background orbs */
+    .hero-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+    .hero-bg-orb.o1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #f5f5f7 0%, transparent 70%);
+      top: -200px; left: -150px;
+    }
+    .hero-bg-orb.o2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #fafafa 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+    }
+
+    /* ============================================================
+       BUTTONS — Apple-like: outlined / white fills, black accents
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      min-height: var(--tap-min);
+      border-radius: var(--r-full);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 0.15s var(--ease-out), background-color 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth);
+      white-space: nowrap;
+      user-select: none;
+      border: 1px solid transparent;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Primary: Black button */
+    .btn-primary {
+      background: var(--c-ink);
+      color: #fff;
+      border-color: var(--c-ink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #000;
+      border-color: #000;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Accent: Orange (used sparingly) */
+    .btn-accent {
+      background: var(--c-accent);
+      color: #fff;
+      border-color: var(--c-accent);
+      box-shadow: 0 2px 8px rgba(255, 122, 0, 0.15);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--c-accent-hover);
+      border-color: var(--c-accent-hover);
+      box-shadow: 0 4px 14px rgba(255, 122, 0, 0.22);
+    }
+
+    /* Secondary: White with subtle border */
+    .btn-secondary {
+      background: var(--c-bg);
+      color: var(--c-ink);
+      border-color: var(--c-line-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--c-bg-mute);
+      border-color: var(--c-line-emphasis);
+    }
+
+    /* Ghost: Transparent text button */
+    .btn-ghost {
+      background: transparent;
+      color: var(--c-ink);
+      border-color: transparent;
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--c-bg-mute); }
+
+    .btn-lg { padding: 16px 32px; font-size: 16px; min-height: 52px; }
+    .btn-sm { padding: 8px 16px; font-size: 13px; min-height: 36px; }
+    .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: var(--r-sm); }
+
+    /* ============================================================
+       CARDS
+       ============================================================ */
+    .card {
+      background: var(--c-bg-elev);
+      border: 1px solid var(--c-line);
+      border-radius: var(--r-xl);
+      padding: 24px;
+    }
+
+    .card-soft {
+      background: var(--c-bg-mute);
+      border: 1px solid var(--c-line);
+      border-radius: var(--r-lg);
+      padding: 20px;
+    }
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    .modal-root {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      contain: strict;
+    }
+
+    .modal-root.open { display: block; animation: modalFadeIn 0.3s var(--ease-out) both; }
+    @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .modal-panel {
+      position: absolute;
+      inset: 0;
+      background: var(--c-bg);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      animation: panelSlideUp 0.4s var(--ease-out) both;
+      contain: content;
+    }
+
+    @keyframes panelSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 768px) {
+      .modal-root.open {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+      .modal-panel {
+        position: relative;
+        max-width: 880px;
+        width: 100%;
+        max-height: calc(100vh - 80px);
+        border-radius: var(--r-2xl);
+        border: 1px solid var(--c-line);
+        box-shadow: var(--shadow-xl);
+        animation: panelScaleIn 0.35s var(--ease-out) both;
+      }
+      @keyframes panelScaleIn {
+        from { opacity: 0; transform: scale(0.96) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    .modal-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      gap: 12px;
+    }
+    @media (min-width: 768px) { .modal-header-inner { padding: 16px 28px; } }
+
+    .modal-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .modal-back {
+      width: 36px; height: 36px;
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-ink);
+      transition: background-color 0.2s var(--ease-smooth);
+      flex-shrink: 0;
+    }
+    .modal-back:hover { background: var(--c-bg-mute); }
+
+    .modal-title {
+      font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .modal-subtitle { font-size: 11px; color: var(--c-ink-mute); letter-spacing: 0.02em; }
+
+    .modal-header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .modal-body { padding: 28px 20px 100px; }
+    @media (min-width: 768px) { .modal-body { padding: 36px 32px 100px; } }
+
+    /* ============================================================
+       STEP INDICATOR
+       ============================================================ */
+    .step-indicator { display: flex; align-items: center; gap: 6px; margin-bottom: 28px; }
+
+    .step-dot {
+      height: 3px;
+      flex: 1;
+      border-radius: 2px;
+      background: var(--c-bg-mute);
+      transition: background-color 0.3s var(--ease-smooth);
+    }
+
+    .step-dot.done { background: var(--c-ink); }
+    .step-dot.active { background: var(--c-ink); }
+
+    .step-label {
+      margin-left: 8px;
+      font-size: 11px;
+      color: var(--c-ink-mute);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       STEP CONTENT
+       ============================================================ */
+    .step-heading { margin-bottom: 32px; }
+
+    .step-kicker {
+      font-size: 12px;
+      color: var(--c-ink-mute);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      color: var(--c-ink);
+    }
+
+    .step-desc {
+      font-size: 15px;
+      color: var(--c-ink-soft);
+      max-width: 520px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       SELECTION CARDS
+       ============================================================ */
+    .selection-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) {
+      .selection-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .selection-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .select-card {
+      position: relative;
+      padding: 20px;
+      border: 1.5px solid var(--c-line);
+      border-radius: var(--r-lg);
+      background: var(--c-bg-elev);
+      text-align: left;
+      transition: all 0.2s var(--ease-smooth);
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      user-select: none;
+      width: 100%;
+    }
+
+    .select-card:hover:not(:disabled):not(.disabled) {
+      border-color: var(--c-line-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .select-card.selected {
+      border-color: var(--c-ink);
+      background: var(--c-bg-elev);
+      box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
+    }
+
+    .select-card.disabled, .select-card:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: var(--c-bg-soft);
+    }
+
+    .select-card-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--c-bg-mute);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-ink-soft);
+      margin-bottom: 14px;
+      transition: all 0.2s var(--ease-smooth);
+      border: 1px solid var(--c-line);
+    }
+
+    .select-card.selected .select-card-icon {
+      background: var(--c-ink);
+      color: var(--c-bg);
+      border-color: var(--c-ink);
+    }
+
+    .select-card.disabled .select-card-icon {
+      background: transparent;
+      color: var(--c-ink-mute);
+      border-color: var(--c-line);
+    }
+
+    .select-card-title {
+      font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+      margin-bottom: 2px;
+      color: var(--c-ink);
+    }
+
+    .select-card-sub { font-size: 13px; color: var(--c-ink-mute); line-height: 1.4; }
+
+    .select-card-status {
+      position: absolute;
+      top: 16px; right: 16px;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--r-full);
+    }
+
+    .status-ready { background: var(--c-ink); color: #fff; }
+    .status-soon { background: var(--c-bg-mute); color: var(--c-ink-mute); }
+
+    .select-card-check {
+      position: absolute;
+      bottom: 16px; right: 16px;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--c-ink);
+      color: #fff;
+      display: none;
+      align-items: center; justify-content: center;
+    }
+
+    .select-card.selected .select-card-check { display: flex; }
+
+    /* ============================================================
+       FORMS
+       ============================================================ */
+    .form-grid { display: grid; gap: 16px; }
+    @media (min-width: 640px) {
+      .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+
+    .form-label {
+      font-size: 12px; font-weight: 600; color: var(--c-ink);
+      letter-spacing: -0.005em;
+    }
+
+    .form-hint {
+      font-size: 11px; color: var(--c-ink-mute);
+      margin-top: 2px; line-height: 1.4;
+    }
+
+    .form-input, .form-select {
+      appearance: none; -webkit-appearance: none; -moz-appearance: none;
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--c-line);
+      border-radius: var(--r-sm);
+      background: var(--c-bg-elev);
+      color: var(--c-ink);
+      font-size: 15px; font-weight: 500;
+      transition: border-color 0.15s var(--ease-smooth), box-shadow 0.15s var(--ease-smooth);
+    }
+
+    .form-input:hover, .form-select:hover { border-color: var(--c-line-strong); }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--c-ink);
+      box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
+    }
+    .form-input::placeholder { color: var(--c-ink-mute); }
+    .form-input[type="number"] { -moz-appearance: textfield; font-feature-settings: "tnum"; }
+    .form-input[type="number"]::-webkit-outer-spin-button,
+    .form-input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    .form-select {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--c-bg-mute);
+      border-radius: var(--r-sm);
+      gap: 2px;
+      border: 1px solid var(--c-line);
+    }
+
+    .segmented-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px; font-weight: 500;
+      color: var(--c-ink-soft);
+      min-height: 32px;
+      transition: background-color 0.2s var(--ease-smooth), color 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
+      white-space: nowrap;
+    }
+
+    .segmented-btn:hover:not(.active):not(:disabled) { color: var(--c-ink); }
+
+    .segmented-btn.active {
+      background: var(--c-bg-elev);
+      color: var(--c-ink);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+    }
+
+    .segmented-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Toggle */
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--c-bg-mute);
+      border-radius: var(--r-md);
+      gap: 12px;
+      border: 1px solid var(--c-line);
+    }
+
+    .toggle-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .toggle-row-label { font-size: 14px; font-weight: 500; color: var(--c-ink); }
+    .toggle-row-hint { font-size: 12px; color: var(--c-ink-mute); line-height: 1.4; }
+
+    .toggle {
+      position: relative;
+      width: 44px; height: 26px;
+      background: rgba(0, 0, 0, 0.12);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-smooth);
+      flex-shrink: 0;
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    .toggle.on { background: var(--c-ink); }
+    .toggle.on::after { transform: translateX(18px); }
+
+    /* ============================================================
+       SUBJECT CARD
+       ============================================================ */
+    .subject-list { display: grid; gap: 12px; }
+    @media (min-width: 640px) { .subject-list.cols-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .subject-card {
+      padding: 16px;
+      background: var(--c-bg-elev);
+      border: 1px solid var(--c-line);
+      border-radius: var(--r-lg);
+      transition: border-color 0.15s var(--ease-smooth), box-shadow 0.15s var(--ease-smooth);
+    }
+
+    .subject-card:hover { border-color: var(--c-line-strong); box-shadow: var(--shadow-xs); }
+
+    .subject-card.fail {
+      background: var(--c-danger-soft);
+      border-color: rgba(255, 59, 48, 0.25);
+    }
+
+    .subject-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .subject-name {
+      font-size: 14px; font-weight: 600; letter-spacing: -0.005em;
+      line-height: 1.3; color: var(--c-ink);
+    }
+
+    .subject-meta { font-size: 11px; color: var(--c-ink-mute); margin-top: 2px; }
+
+    .subject-inputs { display: flex; flex-direction: column; gap: 8px; }
+    .subject-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .subject-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--c-line);
+      border-radius: var(--r-sm);
+      background: var(--c-bg-elev);
+      font-size: 14px; font-weight: 500;
+      font-feature-settings: "tnum";
+      transition: border-color 0.15s var(--ease-smooth), box-shadow 0.15s var(--ease-smooth);
+      color: var(--c-ink);
+    }
+
+    .subject-input:focus {
+      outline: none;
+      border-color: var(--c-ink);
+      box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
+    }
+
+    .subject-avg { font-size: 11px; color: var(--c-ink-mute); margin-top: 6px; }
+    .subject-avg b { color: var(--c-ink); font-weight: 600; }
+
+    /* Grade badge — outlined */
+    .grade-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--r-full);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+      white-space: nowrap;
+      background: var(--c-bg-mute);
+      color: var(--c-ink-mute);
+      border: 1px solid var(--c-line);
+      flex-shrink: 0;
+    }
+
+    .grade-badge.Aplus { background: var(--c-success-soft); color: #0a7d2e; border-color: #c2eecf; }
+    .grade-badge.A { background: var(--c-info-soft); color: #0a5cbf; border-color: #c1ddff; }
+    .grade-badge.Am { background: #e7f7ff; color: #0a6ea8; border-color: #bfe8fa; }
+    .grade-badge.B { background: #fff7e0; color: #8a6b00; border-color: #ffe9a0; }
+    .grade-badge.C { background: #fff4e8; color: #b85700; border-color: #ffd9b0; }
+    .grade-badge.D { background: #fff0e8; color: #a5281e; border-color: #ffc8c2; }
+    .grade-badge.F { background: var(--c-ink); color: #fff; border-color: var(--c-ink); }
+
+    /* Section blocks */
+    .section-block { margin-top: 28px; }
+
+    .section-block-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 12px; flex-wrap: wrap;
+    }
+
+    .section-block-title {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--c-ink-mute);
+    }
+
+    .section-block-count {
+      font-size: 11px; color: var(--c-ink-mute);
+      padding: 3px 10px;
+      background: var(--c-bg-mute);
+      border-radius: var(--r-full);
+      font-weight: 500;
+      border: 1px solid var(--c-line);
+    }
+
+    /* Citation chip — outlined, not solid */
+    .cite-chip {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--c-bg);
+      color: var(--c-ink-soft);
+      font-size: 9px; font-weight: 700;
+      cursor: pointer;
+      margin-left: 4px;
+      vertical-align: middle;
+      transition: transform 0.15s var(--ease-out), background-color 0.15s var(--ease-smooth);
+      border: 1px solid var(--c-line-strong);
+      padding: 0;
+    }
+
+    .cite-chip:hover {
+      transform: scale(1.1);
+      background: var(--c-ink);
+      color: #fff;
+      border-color: var(--c-ink);
+    }
+
+    .cite-chip:focus { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+
+    .cite-pop {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      width: 280px;
+      padding: 12px 14px;
+      background: var(--c-ink);
+      color: #fff;
+      border-radius: var(--r-md);
+      font-size: 12px; line-height: 1.5;
+      font-weight: 400; letter-spacing: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s var(--ease-smooth), transform 0.18s var(--ease-smooth);
+      z-index: 50;
+      box-shadow: var(--shadow-xl);
+      text-align: left;
+      text-transform: none;
+    }
+
+    .cite-pop::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: var(--c-ink);
+    }
+
+    .cite-pop b { color: var(--c-accent); font-weight: 600; }
+
+    .cite-pop a {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      margin-top: 8px;
+      padding: 4px 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      font-size: 11px;
+      transition: background 0.15s var(--ease-smooth);
+    }
+
+    .cite-pop a:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .cite-chip.open .cite-pop,
+    .cite-chip:hover .cite-pop,
+    .cite-chip:focus .cite-pop {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============================================================
+       STEP FOOTER
+       ============================================================ */
+    .step-footer {
+      position: sticky;
+      bottom: 0; left: 0; right: 0;
+      z-index: 5;
+      background: linear-gradient(to top, rgba(255, 255, 255, 1) 60%, rgba(255, 255, 255, 0));
+      padding: 20px 20px 24px;
+      margin: 40px -20px -100px;
+    }
+
+    @media (min-width: 768px) { .step-footer { margin: 48px -32px -100px; padding: 24px 32px 28px; } }
+
+    .step-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .step-footer-info { font-size: 12px; color: var(--c-ink-mute); display: none; }
+    @media (min-width: 640px) { .step-footer-info { display: block; } }
+
+    .step-footer-actions { display: flex; gap: 8px; margin-left: auto; }
+
+    /* ============================================================
+       RESULTS
+       ============================================================ */
+    .result-hero {
+      background: var(--c-bg-elev);
+      border: 1px solid var(--c-line);
+      border-radius: var(--r-2xl);
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) { .result-hero { padding: 48px 40px; } }
+
+    .result-hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--c-ink-mute);
+      margin-bottom: 20px;
+      flex-wrap: wrap; justify-content: center;
+    }
+
+    .result-hero-kicker .chip {
+      padding: 3px 10px;
+      background: var(--c-bg-mute);
+      border-radius: var(--r-full);
+      font-weight: 500;
+      color: var(--c-ink-soft);
+      border: 1px solid var(--c-line);
+    }
+
+    .result-gpa {
+      font-size: clamp(72px, 14vw, 128px);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin-bottom: 12px;
+      color: var(--c-ink);
+    }
+
+    .result-gpa.golden {
+      background: linear-gradient(135deg, #1d1d1f 0%, #6e6e73 50%, #1d1d1f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .result-status {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--r-full);
+      font-size: 13px; font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .result-status.pass { background: var(--c-success-soft); color: #0a7d2e; border-color: #c2eecf; }
+    .result-status.fail { background: var(--c-danger-soft); color: #a5281e; border-color: #ffc8c2; }
+    .result-status.golden { background: var(--c-ink); color: #fff; border-color: var(--c-ink); }
+
+    .result-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--c-line);
+    }
+    @media (min-width: 640px) { .result-meta { grid-template-columns: repeat(4, 1fr); } }
+
+    .result-meta-item { text-align: center; }
+
+    .result-meta-value {
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.01em;
+      font-feature-settings: "tnum";
+      color: var(--c-ink);
+    }
+
+    .result-meta-label {
+      font-size: 11px; color: var(--c-ink-mute);
+      margin-top: 2px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
+    .result-export {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    @media (min-width: 640px) { .result-export { grid-template-columns: repeat(4, 1fr); } }
+
+    .result-breakdown {
+      background: var(--c-bg-elev);
+      border: 1px solid var(--c-line);
+      border-radius: var(--r-xl);
+      padding: 24px;
+      margin-top: 20px;
+    }
+
+    .result-breakdown-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    .result-breakdown-title {
+      font-size: 18px; font-weight: 700; letter-spacing: -0.015em;
+      color: var(--c-ink);
+    }
+
+    .result-breakdown-sub { font-size: 12px; color: var(--c-ink-mute); }
+
+    .result-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+    .result-table thead th {
+      text-align: left;
+      padding: 10px 8px;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--c-ink-mute);
+      border-bottom: 1px solid var(--c-line);
+      white-space: nowrap;
+    }
+
+    .result-table thead th.num,
+    .result-table tbody td.num { text-align: right; font-feature-settings: "tnum"; }
+
+    .result-table tbody td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--c-line);
+      vertical-align: middle;
+    }
+
+    .result-table tbody tr:last-child td { border-bottom: 0; }
+    .result-table tbody tr.fourth { background: var(--c-bg-soft); }
+    .result-table tbody tr.fail-row td { color: var(--c-danger); }
+
+    .formula-step {
+      padding: 14px 16px;
+      background: var(--c-bg-mute);
+      border-radius: var(--r-md);
+      margin-bottom: 8px;
+      border: 1px solid var(--c-line);
+    }
+
+    .formula-step-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+
+    .formula-step-label { font-size: 13px; font-weight: 500; color: var(--c-ink); }
+
+    .formula-step-value {
+      font-family: var(--font-mono);
+      font-size: 13px; font-weight: 600;
+      font-feature-settings: "tnum";
+      color: var(--c-ink);
+    }
+
+    .formula-step-detail {
+      font-family: var(--font-mono);
+      font-size: 11px; color: var(--c-ink-mute);
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    .formula-step.final {
+      background: var(--c-ink);
+      border-color: var(--c-ink);
+    }
+
+    .formula-step.final .formula-step-label { color: #fff; font-weight: 600; }
+    .formula-step.final .formula-step-detail { color: rgba(255, 255, 255, 0.6); }
+    .formula-step.final .formula-step-value {
+      font-size: 16px; font-weight: 700;
+      color: #fff;
+    }
+
+    .rules-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+    @media (min-width: 640px) { .rules-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .rule-card {
+      padding: 16px;
+      background: var(--c-bg-mute);
+      border-radius: var(--r-md);
+      border: 1px solid var(--c-line);
+    }
+
+    .rule-title {
+      font-size: 13px; font-weight: 600;
+      margin-bottom: 4px;
+      display: flex; align-items: center; gap: 6px;
+      color: var(--c-ink);
+    }
+
+    .rule-desc { font-size: 12px; color: var(--c-ink-mute); line-height: 1.5; }
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    .toast-root {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 90vw;
+    }
+
+    .toast {
+      padding: 12px 18px;
+      background: var(--c-ink);
+      color: #fff;
+      border-radius: var(--r-md);
+      font-size: 13px; font-weight: 500;
+      box-shadow: var(--shadow-xl);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: toastIn 0.3s var(--ease-out) both;
+      pointer-events: auto;
+    }
+
+    .toast.error { background: var(--c-danger); color: #fff; }
+    .toast.success { background: var(--c-success); color: #fff; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast.out { animation: toastOut 0.3s var(--ease-smooth) both; }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(10px); }
+    }
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0);
+      white-space: nowrap; border: 0;
+    }
+
+    .hidden { display: none !important; }
+    .fade-up { animation: fadeUp 0.4s var(--ease-out) both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ============================================================
+       PRINT
+       ============================================================ */
+    @media print {
+      @page { margin: 20mm; size: A4; }
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, .landing, .modal-header, .step-footer, .result-export, .modal-backdrop, .toast-root, .cite-chip { display: none !important; }
+      .modal-root { position: static !important; }
+      .modal-panel { position: static !important; overflow: visible !important; box-shadow: none !important; border: 0 !important; max-height: none !important; }
+      .result-hero, .result-breakdown { break-inside: avoid; page-break-inside: avoid; border: 1px solid #ddd !important; }
+      .result-gpa { color: #000 !important; }
+      .result-gpa.golden { color: #1d1d1f !important; }
+      .formula-step.final { background: #1d1d1f !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .grade-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#" class="brand" aria-label="GPA Calculator home" onclick="return handleBrandClick(event)">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GPA Calculator</span>
+      </a>
+      <nav class="topbar-actions" role="navigation" aria-label="Primary">
+        <button class="topbar-btn-icon" aria-label="About this calculator" onclick="toggleInfo()" type="button" title="About">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- LANDING -->
+  <main class="landing" id="landing">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg-orb o1" aria-hidden="true"></div>
+      <div class="hero-bg-orb o2" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-kicker">
+          <span class="dot" aria-hidden="true"></span>
+          <span>All 11 Bangladesh Education Boards</span>
+        </div>
+        <h1 id="hero-title" class="t-display hero-title">
+          Calculate your<br/>SSC GPA.
+        </h1>
+        <p class="hero-sub">
+          Official grading scale. Verified rules for Science, Commerce, and Arts streams.
+          Get your result with a complete line-by-line breakdown.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="openApp()" type="button">
+            <span>Start Calculating</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+        <div class="hero-footnote">
+          <span>SSC · JSC · HSC</span>
+          <span aria-hidden="true">·</span>
+          <span>Since 2001 grading scale</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- APP MODAL -->
+  <div id="app" class="modal-root" role="dialog" aria-modal="true" aria-labelledby="app-title" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeApp()" aria-hidden="true"></div>
+    <div class="modal-panel" id="panel">
+      <div class="modal-header">
+        <div class="modal-header-inner">
+          <div class="modal-title-group">
+            <button class="modal-back" onclick="goBack()" aria-label="Go back" type="button" id="back-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <div>
+              <div class="modal-title" id="app-title">GPA Calculator</div>
+              <div class="modal-subtitle" id="app-subtitle">Step 1 of 5</div>
+            </div>
+          </div>
+          <div class="modal-header-actions">
+            <button class="topbar-btn-icon" onclick="resetApp()" aria-label="Reset all data" type="button" title="Reset">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </button>
+            <button class="topbar-btn-icon" onclick="closeApp()" aria-label="Close" type="button" title="Close">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body" id="step-container"></div>
+    </div>
+  </div>
+
+  <div class="toast-root" id="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- INFO MODAL -->
+  <div id="info-modal" class="modal-root" role="dialog" aria-modal="true" aria-labelledby="info-title" aria-hidden="true">
+    <div class="modal-backdrop" onclick="toggleInfo()" aria-hidden="true"></div>
+    <div class="modal-panel" style="max-width:720px; margin: 20px auto;">
+      <div class="modal-header">
+        <div class="modal-header-inner">
+          <div class="modal-title-group">
+            <button class="modal-back" onclick="toggleInfo()" aria-label="Close" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div>
+              <div class="modal-title" id="info-title">About this calculator</div>
+              <div class="modal-subtitle">How we compute your GPA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-body" style="padding-bottom:60px;">
+        <h3 class="t-h4" style="margin-top:0;">Grading scale</h3>
+        <p class="t-body-sm" style="color:var(--c-ink-soft);">The official scale used by all Bangladesh Education Boards since 2001.</p>
+        <div id="info-grading" style="margin-top:14px;"></div>
+
+        <h3 class="t-h4" style="margin-top:28px;">GPA formula</h3>
+        <div class="formula-step">
+          <div class="formula-step-label">Final GPA = min(5.00, (Σ 9 subject GPs + 4th Bonus) ÷ 9)</div>
+          <div class="formula-step-detail">Bonus = max(0, 4th GP − 2.00)</div>
+        </div>
+
+        <h3 class="t-h4" style="margin-top:28px;">Sources</h3>
+        <p class="t-body-sm" style="color:var(--c-ink-soft);">Every rule used in this calculator is cited. Click any link to verify.</p>
+        <div class="rules-grid" id="info-sources" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   BACKEND LAYER 001: FEATURE DETECTION
+   Detects browser capabilities at runtime for graceful fallback
+   ============================================================ */
+const Features = (() => {
+  const detectBackdropFilter = () => {
+    try { return CSS.supports && CSS.supports('backdrop-filter', 'blur(1px)'); }
+    catch { return false; }
+  };
+  const detectLocalStorage = () => {
+    try {
+      const k = '__gpa_t_' + Date.now();
+      localStorage.setItem(k, '1');
+      localStorage.removeItem(k);
+      return true;
+    } catch { return false; }
+  };
+  const detectClipboard = () => !!(navigator.clipboard && navigator.clipboard.writeText);
+  const detectBlob = () => typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function';
+  const detectDownload = () => 'download' in document.createElement('a');
+  const detectReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const detectTouch = () => 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const detectDarkMode = () => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const detectPrint = () => typeof window.print === 'function';
+  const detectServiceWorker = () => 'serviceWorker' in navigator;
+  const detectIntersectionObserver = () => typeof IntersectionObserver !== 'undefined';
+  const detectResizeObserver = () => typeof ResizeObserver !== 'undefined';
+  const detectFormData = () => typeof FormData !== 'undefined';
+  const detectURL = () => typeof URL !== 'undefined' && typeof URLSearchParams !== 'undefined';
+
+  const supports = Object.freeze({
+    backdropFilter: detectBackdropFilter(),
+    localStorage: detectLocalStorage(),
+    clipboard: detectClipboard(),
+    blob: detectBlob(),
+    download: detectDownload(),
+    reducedMotion: detectReducedMotion(),
+    touch: detectTouch(),
+    darkMode: detectDarkMode(),
+    print: detectPrint(),
+    serviceWorker: detectServiceWorker(),
+    intersectionObserver: detectIntersectionObserver(),
+    resizeObserver: detectResizeObserver(),
+    formData: detectFormData(),
+    url: detectURL(),
+    userAgent: navigator.userAgent,
+    language: navigator.language,
+    languages: navigator.languages || [navigator.language],
+    platform: navigator.platform,
+    online: navigator.onLine,
+    cookiesEnabled: navigator.cookieEnabled,
+    doNotTrack: navigator.doNotTrack,
+    cores: navigator.hardwareConcurrency || 0,
+    memory: navigator.deviceMemory || 0,
+    viewport: {
+      width: window.innerWidth,
+      height: window.innerHeight,
+      dpr: window.devicePixelRatio || 1,
+    },
+  });
+  return supports;
+})();
+
+/* ============================================================
+   BACKEND LAYER 002: LOGGER
+   Structured logging with levels, namespaces, and persistence
+   ============================================================ */
+const Logger = (() => {
+  const LEVELS = Object.freeze({ DEBUG: 0, INFO: 1, WARN: 2, ERROR: 3, FATAL: 4 });
+  let minLevel = LEVELS.INFO;
+  const buffer = [];
+  const MAX_BUFFER = 500;
+
+  function shouldLog(level) { return level >= minLevel; }
+  function setLevel(level) { if (LEVELS[level] !== undefined) minLevel = LEVELS[level]; }
+
+  function formatEntry(level, namespace, message, data) {
+    return {
+      timestamp: new Date().toISOString(),
+      level: Object.keys(LEVELS).find(k => LEVELS[k] === level),
+      namespace: namespace || 'app',
+      message: String(message),
+      data: data || null,
+    };
+  }
+
+  function pushEntry(entry) {
+    buffer.push(entry);
+    if (buffer.length > MAX_BUFFER) buffer.shift();
+  }
+
+  function create(namespace) {
+    return {
+      debug: (msg, data) => { if (!shouldLog(LEVELS.DEBUG)) return; const e = formatEntry(LEVELS.DEBUG, namespace, msg, data); pushEntry(e); console.debug(`[${namespace}]`, msg, data || ''); },
+      info:  (msg, data) => { if (!shouldLog(LEVELS.INFO)) return;  const e = formatEntry(LEVELS.INFO,  namespace, msg, data); pushEntry(e); console.info(`[${namespace}]`, msg, data || ''); },
+      warn:  (msg, data) => { if (!shouldLog(LEVELS.WARN)) return;  const e = formatEntry(LEVELS.WARN,  namespace, msg, data); pushEntry(e); console.warn(`[${namespace}]`, msg, data || ''); },
+      error: (msg, data) => { if (!shouldLog(LEVELS.ERROR)) return; const e = formatEntry(LEVELS.ERROR, namespace, msg, data); pushEntry(e); console.error(`[${namespace}]`, msg, data || ''); },
+      fatal: (msg, data) => { if (!shouldLog(LEVELS.FATAL)) return; const e = formatEntry(LEVELS.FATAL, namespace, msg, data); pushEntry(e); console.error(`[${namespace}] FATAL:`, msg, data || ''); },
+    };
+  }
+
+  function getBuffer() { return buffer.slice(); }
+  function clear() { buffer.length = 0; }
+
+  return Object.freeze({ LEVELS, setLevel, create, getBuffer, clear });
+})();
+
+const log = Logger.create('gpa');
+
+/* ============================================================
+   BACKEND LAYER 003: UTILITIES
+   Pure, memoizable utility functions
+   ============================================================ */
+const Utils = {
+  clamp(v, min, max) { return Math.max(min, Math.min(max, v)); },
+  round(n, d = 2) { const p = Math.pow(10, d); return Math.round(n * p) / p; },
+  isNum(v) { return typeof v === 'number' && !Number.isNaN(v) && Number.isFinite(v); },
+  isInt(v) { return this.isNum(v) && Number.isInteger(v); },
+  isPosNum(v) { return this.isNum(v) && v >= 0; },
+  isStr(v) { return typeof v === 'string'; },
+  isObj(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); },
+  isArr(v) { return Array.isArray(v); },
+  isFunc(v) { return typeof v === 'function'; },
+  isBool(v) { return typeof v === 'boolean'; },
+  isNil(v) { return v === null || v === undefined; },
+  isEmpty(v) {
+    if (this.isNil(v)) return true;
+    if (this.isStr(v) || this.isArr(v)) return v.length === 0;
+    if (this.isObj(v)) return Object.keys(v).length === 0;
+    return false;
+  },
+  parseNum(v) {
+    if (v === '' || v === null || v === undefined) return null;
+    const n = Number(v);
+    return Number.isNaN(n) ? null : n;
+  },
+  parseInt(v) {
+    const n = this.parseNum(v);
+    if (n === null) return null;
+    return Math.floor(n);
+  },
+  debounce(fn, wait = 150) {
+    let t;
+    const d = function(...args) {
+      clearTimeout(t);
+      t = setTimeout(() => fn.apply(this, args), wait);
+    };
+    d.flush = () => { clearTimeout(t); fn(); };
+    d.cancel = () => { clearTimeout(t); };
+    return d;
+  },
+  throttle(fn, wait = 100) {
+    let last = 0;
+    let t = null;
+    return function(...args) {
+      const now = Date.now();
+      const remaining = wait - (now - last);
+      if (remaining <= 0) {
+        if (t) { clearTimeout(t); t = null; }
+        last = now;
+        fn.apply(this, args);
+      } else if (!t) {
+        t = setTimeout(() => {
+          last = Date.now();
+          t = null;
+          fn.apply(this, args);
+        }, remaining);
+      }
+    };
+  },
+  raf(fn) {
+    if (Features.reducedMotion) return fn();
+    return requestAnimationFrame(fn);
+  },
+  escapeHTML(s) {
+    if (s == null) return '';
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  },
+  unescapeHTML(s) {
+    if (s == null) return '';
+    const ta = document.createElement('textarea');
+    ta.innerHTML = s;
+    return ta.value;
+  },
+  formatDate(d) {
+    return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(d);
+  },
+  formatTime(d) {
+    return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(d);
+  },
+  formatDateTime(d) { return `${this.formatDate(d)} at ${this.formatTime(d)}`; },
+  formatNumber(n, opts = {}) {
+    return new Intl.NumberFormat('en-US', opts).format(n);
+  },
+  formatPercent(n, decimals = 0) {
+    return new Intl.NumberFormat('en-US', { style: 'percent', minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n);
+  },
+  uuid() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0;
+      const v = c === 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  },
+  generateId() {
+    return 'id-' + Math.random().toString(36).substr(2, 9) + '-' + Date.now();
+  },
+  deepClone(obj) {
+    if (obj === null || typeof obj !== 'object') return obj;
+    if (obj instanceof Date) return new Date(obj.getTime());
+    if (Array.isArray(obj)) return obj.map(item => this.deepClone(item));
+    const clone = {};
+    for (const key in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, key)) {
+        clone[key] = this.deepClone(obj[key]);
+      }
+    }
+    return clone;
+  },
+  deepEqual(a, b) {
+    if (a === b) return true;
+    if (a === null || b === null) return false;
+    if (typeof a !== typeof b) return false;
+    if (typeof a !== 'object') return false;
+    if (Array.isArray(a) !== Array.isArray(b)) return false;
+    const keysA = Object.keys(a);
+    const keysB = Object.keys(b);
+    if (keysA.length !== keysB.length) return false;
+    for (const key of keysA) {
+      if (!keysB.includes(key) || !this.deepEqual(a[key], b[key])) return false;
+    }
+    return true;
+  },
+  merge(target, ...sources) {
+    sources.forEach(source => {
+      if (!this.isObj(source)) return;
+      Object.keys(source).forEach(key => {
+        const val = source[key];
+        if (this.isObj(val) && !Array.isArray(val)) {
+          if (!target[key]) target[key] = {};
+          this.merge(target[key], val);
+        } else {
+          target[key] = val;
+        }
+      });
+    });
+    return target;
+  },
+  pick(obj, keys) {
+    const result = {};
+    keys.forEach(k => { if (k in obj) result[k] = obj[k]; });
+    return result;
+  },
+  omit(obj, keys) {
+    const result = { ...obj };
+    keys.forEach(k => delete result[k]);
+    return result;
+  },
+  capitalize(str) {
+    if (!this.isStr(str) || !str) return str;
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  },
+  slugify(str) {
+    return String(str).toLowerCase().trim()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-');
+  },
+  sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); },
+  retry(fn, options = {}) {
+    const { attempts = 3, delay = 1000, backoff = 2 } = options;
+    return new Promise(async (resolve, reject) => {
+      let lastError;
+      for (let i = 0; i < attempts; i++) {
+        try {
+          const result = await fn();
+          resolve(result);
+          return;
+        } catch (err) {
+          lastError = err;
+          if (i < attempts - 1) await this.sleep(delay * Math.pow(backoff, i));
+        }
+      }
+      reject(lastError);
+    });
+  },
+  downloadFile(content, filename, mimeType) {
+    if (!Features.blob || !Features.download) {
+      Toast.error('Download not supported in this browser');
+      return false;
+    }
+    try {
+      const blob = content instanceof Blob ? content : new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 100);
+      Analytics.track('file_download', { filename, mimeType });
+      return true;
+    } catch (e) {
+      log.error('Download failed', { filename, error: e.message });
+      Toast.error('Download failed');
+      return false;
+    }
+  },
+  copyToClipboard(text) {
+    if (Features.clipboard) {
+      return navigator.clipboard.writeText(text)
+        .then(() => { Analytics.track('clipboard_copy'); return true; })
+        .catch(() => this.fallbackCopy(text));
+    }
+    return Promise.resolve(this.fallbackCopy(text));
+  },
+  fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      const success = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return success;
+    } catch { return false; }
+  },
+  toBase64(str) {
+    try { return btoa(unescape(encodeURIComponent(str))); }
+    catch { return null; }
+  },
+  fromBase64(str) {
+    try { return decodeURIComponent(escape(atob(str))); }
+    catch { return null; }
+  },
+  hash(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      const char = str.charCodeAt(i);
+      hash = ((hash << 5) - hash) + char;
+      hash |= 0;
+    }
+    return Math.abs(hash).toString(36);
+  },
+  memoize(fn, keyGen) {
+    const cache = new Map();
+    const memoized = function(...args) {
+      const key = keyGen ? keyGen(...args) : JSON.stringify(args);
+      if (cache.has(key)) return cache.get(key);
+      const result = fn.apply(this, args);
+      cache.set(key, result);
+      return result;
+    };
+    memoized.clear = () => cache.clear();
+    memoized.size = () => cache.size;
+    return memoized;
+  },
+  once(fn) {
+    let called = false;
+    let result;
+    return function(...args) {
+      if (!called) { called = true; result = fn.apply(this, args); }
+      return result;
+    };
+  },
+  compose(...fns) {
+    return (x) => fns.reduceRight((acc, fn) => fn(acc), x);
+  },
+  pipe(...fns) {
+    return (x) => fns.reduce((acc, fn) => fn(acc), x);
+  },
+};
+
+/* ============================================================
+   BACKEND LAYER 004: VALIDATORS
+   Schema-based validation engine
+   ============================================================ */
+const Validators = (() => {
+  const rules = {
+    required: (v) => v !== null && v !== undefined && v !== '',
+    number: (v) => typeof v === 'number' && !Number.isNaN(v),
+    integer: (v) => Number.isInteger(v),
+    string: (v) => typeof v === 'string',
+    boolean: (v) => typeof v === 'boolean',
+    array: (v) => Array.isArray(v),
+    object: (v) => v !== null && typeof v === 'object' && !Array.isArray(v),
+    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+    url: (v) => { try { new URL(v); return true; } catch { return false; } },
+    minLength: (min) => (v) => typeof v === 'string' && v.length >= min,
+    maxLength: (max) => (v) => typeof v === 'string' && v.length <= max,
+    min: (min) => (v) => typeof v === 'number' && v >= min,
+    max: (max) => (v) => typeof v === 'number' && v <= max,
+    range: (min, max) => (v) => typeof v === 'number' && v >= min && v <= max,
+    oneOf: (values) => (v) => values.includes(v),
+    matches: (regex) => (v) => regex.test(v),
+    custom: (fn) => fn,
+  };
+
+  function validate(value, validators) {
+    const errors = [];
+    for (const v of validators) {
+      if (typeof v === 'function') {
+        const result = v(value);
+        if (result === false) errors.push('Validation failed');
+        else if (typeof result === 'string') errors.push(result);
+      }
+    }
+    return { valid: errors.length === 0, errors };
+  }
+
+  function validateSchema(data, schema) {
+    const errors = {};
+    let valid = true;
+    for (const key in schema) {
+      const fieldValidators = schema[key];
+      const result = validate(data[key], fieldValidators);
+      if (!result.valid) {
+        errors[key] = result.errors;
+        valid = false;
+      }
+    }
+    return { valid, errors };
+  }
+
+  return Object.freeze({ rules, validate, validateSchema });
+})();
+
+/* ============================================================
+   BACKEND LAYER 005: EVENT BUS
+   Pub/sub for decoupled communication
+   ============================================================ */
+const EventBus = (() => {
+  const listeners = new Map();
+  const history = [];
+  const MAX_HISTORY = 100;
+
+  function on(event, handler, options = {}) {
+    if (!listeners.has(event)) listeners.set(event, new Set());
+    listeners.get(event).add(handler);
+    if (options.once) {
+      const wrapper = (...args) => { off(event, wrapper); handler(...args); };
+      listeners.get(event).delete(handler);
+      listeners.get(event).add(wrapper);
+    }
+    return () => off(event, handler);
+  }
+
+  function off(event, handler) {
+    if (!listeners.has(event)) return;
+    listeners.get(event).delete(handler);
+  }
+
+  function emit(event, data) {
+    history.push({ event, data, timestamp: Date.now() });
+    if (history.length > MAX_HISTORY) history.shift();
+    if (!listeners.has(event)) return;
+    listeners.get(event).forEach(handler => {
+      try { handler(data); }
+      catch (e) { log.error(`EventBus handler error for ${event}`, e); }
+    });
+  }
+
+  function clear(event) {
+    if (event) listeners.delete(event);
+    else listeners.clear();
+  }
+
+  function getHistory() { return history.slice(); }
+  function getListeners() {
+    const result = {};
+    listeners.forEach((set, event) => { result[event] = set.size; });
+    return result;
+  }
+
+  return Object.freeze({ on, off, emit, clear, getHistory, getListeners });
+})();
+
+/* ============================================================
+   BACKEND LAYER 006: STATE MACHINE
+   Finite state machine for app flow
+   ============================================================ */
+const StateMachine = (() => {
+  let current = 'idle';
+  const transitions = new Map();
+  const hooks = { onEnter: new Map(), onExit: new Map() };
+  const history = [];
+
+  function define(from, to, guard) {
+    if (!transitions.has(from)) transitions.set(from, new Set());
+    transitions.get(from).add({ to, guard });
+  }
+
+  function onEnter(state, handler) {
+    if (!hooks.onEnter.has(state)) hooks.onEnter.set(state, []);
+    hooks.onEnter.get(state).push(handler);
+  }
+
+  function onExit(state, handler) {
+    if (!hooks.onExit.has(state)) hooks.onExit.set(state, []);
+    hooks.onExit.get(state).push(handler);
+  }
+
+  function transition(to, data) {
+    if (!transitions.has(current)) return false;
+    const available = [...transitions.get(current)];
+    const valid = available.find(t => t.to === to && (!t.guard || t.guard(data)));
+    if (!valid) {
+      log.warn(`Invalid transition: ${current} → ${to}`);
+      return false;
+    }
+    const from = current;
+    if (hooks.onExit.has(from)) hooks.onExit.get(from).forEach(h => h(from, to, data));
+    current = to;
+    history.push({ from, to, timestamp: Date.now(), data });
+    if (hooks.onEnter.has(to)) hooks.onEnter.get(to).forEach(h => h(from, to, data));
+    EventBus.emit('state:change', { from, to, data });
+    return true;
+  }
+
+  function get() { return current; }
+  function set(state) { current = state; }
+  function getHistory() { return history.slice(); }
+  function reset(state = 'idle') { current = state; history.length = 0; }
+
+  return Object.freeze({ define, onEnter, onExit, transition, get, set, getHistory, reset });
+})();
+
+/* ============================================================
+   BACKEND LAYER 007: LOCAL STORAGE
+   Robust wrapper with quota handling and namespacing
+   ============================================================ */
+const Storage = (() => {
+  const prefix = 'gpa-calc-v4:';
+  const stats = { reads: 0, writes: 0, errors: 0, bytes: 0 };
+
+  function available() { return Features.localStorage; }
+
+  function get(key, fallback = null) {
+    if (!available()) return fallback;
+    stats.reads++;
+    try {
+      const raw = localStorage.getItem(prefix + key);
+      if (raw === null) return fallback;
+      stats.bytes += raw.length;
+      return JSON.parse(raw);
+    } catch (e) {
+      stats.errors++;
+      log.warn('Storage read failed', { key, error: e.message });
+      return fallback;
+    }
+  }
+
+  function set(key, value) {
+    if (!available()) return false;
+    stats.writes++;
+    try {
+      const serialized = JSON.stringify(value);
+      localStorage.setItem(prefix + key, serialized);
+      stats.bytes += serialized.length;
+      EventBus.emit('storage:write', { key });
+      return true;
+    } catch (e) {
+      stats.errors++;
+      if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+        Toast.show('Storage full — data may not persist', 'error');
+      }
+      log.warn('Storage write failed', { key, error: e.message });
+      return false;
+    }
+  }
+
+  function remove(key) {
+    if (!available()) return;
+    try { localStorage.removeItem(prefix + key); } catch {}
+  }
+
+  function keys() {
+    if (!available()) return [];
+    try {
+      return Object.keys(localStorage)
+        .filter(k => k.startsWith(prefix))
+        .map(k => k.substring(prefix.length));
+    } catch { return []; }
+  }
+
+  function clear() {
+    if (!available()) return;
+    try {
+      Object.keys(localStorage)
+        .filter(k => k.startsWith(prefix))
+        .forEach(k => localStorage.removeItem(k));
+    } catch {}
+  }
+
+  function getStats() { return { ...stats }; }
+  function getUsedBytes() {
+    if (!available()) return 0;
+    let total = 0;
+    try {
+      Object.keys(localStorage).forEach(k => {
+        total += (localStorage.getItem(k) || '').length * 2;
+      });
+    } catch {}
+    return total;
+  }
+
+  return Object.freeze({ available, get, set, remove, keys, clear, getStats, getUsedBytes, prefix });
+})();
+
+/* ============================================================
+   BACKEND LAYER 008: SESSION STORAGE
+   Session-scoped storage (cleared on tab close)
+   ============================================================ */
+const SessionStorage = (() => {
+  const prefix = 'gpa-session:';
+  function available() {
+    try { sessionStorage.setItem('__t', '1'); sessionStorage.removeItem('__t'); return true; }
+    catch { return false; }
+  }
+  function get(key, fallback = null) {
+    if (!available()) return fallback;
+    try { const raw = sessionStorage.getItem(prefix + key); return raw === null ? fallback : JSON.parse(raw); }
+    catch { return fallback; }
+  }
+  function set(key, value) {
+    if (!available()) return false;
+    try { sessionStorage.setItem(prefix + key, JSON.stringify(value)); return true; }
+    catch { return false; }
+  }
+  function remove(key) { if (!available()) return; try { sessionStorage.removeItem(prefix + key); } catch {} }
+  function clear() {
+    if (!available()) return;
+    try {
+      Object.keys(sessionStorage).filter(k => k.startsWith(prefix)).forEach(k => sessionStorage.removeItem(k));
+    } catch {}
+  }
+  return Object.freeze({ available, get, set, remove, clear });
+})();
+
+/* ============================================================
+   BACKEND LAYER 009: CACHE
+   In-memory cache with TTL and LRU eviction
+   ============================================================ */
+const Cache = (() => {
+  const store = new Map();
+  const stats = { hits: 0, misses: 0, evictions: 0, sets: 0 };
+  const MAX_SIZE = 500;
+
+  function get(key) {
+    if (!store.has(key)) { stats.misses++; return null; }
+    const entry = store.get(key);
+    if (entry.expiry && Date.now() > entry.expiry) {
+      store.delete(key);
+      stats.misses++;
+      return null;
+    }
+    // Move to end for LRU
+    store.delete(key);
+    store.set(key, entry);
+    stats.hits++;
+    return entry.value;
+  }
+
+  function set(key, value, ttlMs = null) {
+    stats.sets++;
+    if (store.has(key)) store.delete(key);
+    store.set(key, {
+      value,
+      expiry: ttlMs ? Date.now() + ttlMs : null,
+      createdAt: Date.now(),
+    });
+    // Evict oldest if over limit
+    while (store.size > MAX_SIZE) {
+      const firstKey = store.keys().next().value;
+      store.delete(firstKey);
+      stats.evictions++;
+    }
+  }
+
+  function has(key) {
+    if (!store.has(key)) return false;
+    const entry = store.get(key);
+    if (entry.expiry && Date.now() > entry.expiry) {
+      store.delete(key);
+      return false;
+    }
+    return true;
+  }
+
+  function deleteKey(key) { return store.delete(key); }
+  function clear() { store.clear(); }
+  function size() { return store.size; }
+  function getStats() { return { ...stats, size: store.size }; }
+  function prune() {
+    const now = Date.now();
+    for (const [key, entry] of store) {
+      if (entry.expiry && now > entry.expiry) {
+        store.delete(key);
+        stats.evictions++;
+      }
+    }
+  }
+
+  return Object.freeze({ get, set, has, delete: deleteKey, clear, size, getStats, prune });
+})();
+
+/* ============================================================
+   BACKEND LAYER 010: ANALYTICS
+   Privacy-friendly analytics stub (event tracking)
+   ============================================================ */
+const Analytics = (() => {
+  const events = [];
+  const MAX_EVENTS = 1000;
+  let enabled = true;
+  let sessionId = SessionStorage.get('session_id', null);
+  if (!sessionId) { sessionId = Utils.uuid(); SessionStorage.set('session_id', sessionId); }
+  const sessionStart = Date.now();
+
+  function setEnabled(val) { enabled = !!val; }
+  function isEnabled() { return enabled; }
+
+  function track(event, data = {}) {
+    if (!enabled) return;
+    if (Features.doNotTrack === '1') return;
+    const entry = {
+      event: String(event),
+      data,
+      timestamp: new Date().toISOString(),
+      sessionId,
+      sessionDuration: Date.now() - sessionStart,
+      viewport: { w: window.innerWidth, h: window.innerHeight },
+    };
+    events.push(entry);
+    if (events.length > MAX_EVENTS) events.shift();
+    EventBus.emit('analytics:event', entry);
+    log.debug(`Analytics: ${event}`, data);
+  }
+
+  function trackPage(page) {
+    track('page_view', { page });
+  }
+
+  function trackError(error, context = {}) {
+    track('error', { message: error.message, stack: error.stack, ...context });
+  }
+
+  function trackTiming(name, durationMs, data = {}) {
+    track('timing', { name, duration: durationMs, ...data });
+  }
+
+  function getEvents() { return events.slice(); }
+  function clear() { events.length = 0; }
+
+  function getSummary() {
+    const summary = {};
+    events.forEach(e => {
+      summary[e.event] = (summary[e.event] || 0) + 1;
+    });
+    return {
+      total: events.length,
+      sessionDuration: Date.now() - sessionStart,
+      eventsByType: summary,
+    };
+  }
+
+  return Object.freeze({ track, trackPage, trackError, trackTiming, getEvents, clear, getSummary, setEnabled, isEnabled });
+})();
+
+/* ============================================================
+   BACKEND LAYER 011: PERFORMANCE MONITOR
+   Tracks operation timings and provides diagnostics
+   ============================================================ */
+const Perf = (() => {
+  const timings = new Map();
+  const marks = new Map();
+  const measures = [];
+
+  function mark(name) {
+    const now = performance && performance.now ? performance.now() : Date.now();
+    marks.set(name, now);
+    if (performance && performance.mark) {
+      try { performance.mark(`app-${name}`); } catch {}
+    }
+    return now;
+  }
+
+  function measure(name, startMark, endMark) {
+    const start = marks.get(startMark);
+    const end = marks.get(endMark) || (performance && performance.now ? performance.now() : Date.now());
+    if (start === undefined) return null;
+    const duration = end - start;
+    measures.push({ name, duration, timestamp: Date.now() });
+    return duration;
+  }
+
+  function start(name) {
+    timings.set(name, performance && performance.now ? performance.now() : Date.now());
+  }
+
+  function end(name) {
+    const start = timings.get(name);
+    if (start === undefined) return null;
+    const end = performance && performance.now ? performance.now() : Date.now();
+    const duration = end - start;
+    timings.delete(name);
+    measures.push({ name, duration, timestamp: Date.now() });
+    return duration;
+  }
+
+  function getMeasures() { return measures.slice(); }
+
+  function getStats() {
+    const byName = {};
+    measures.forEach(m => {
+      if (!byName[m.name]) byName[m.name] = { count: 0, total: 0, max: 0, min: Infinity };
+      byName[m.name].count++;
+      byName[m.name].total += m.duration;
+      byName[m.name].max = Math.max(byName[m.name].max, m.duration);
+      byName[m.name].min = Math.min(byName[m.name].min, m.duration);
+    });
+    Object.values(byName).forEach(s => { s.avg = s.total / s.count; });
+    return byName;
+  }
+
+  function clear() {
+    timings.clear();
+    marks.clear();
+    measures.length = 0;
+  }
+
+  return Object.freeze({ mark, measure, start, end, getMeasures, getStats, clear });
+})();
+
+/* ============================================================
+   BACKEND LAYER 012: TOAST NOTIFICATIONS
+   Queue-based notification system
+   ============================================================ */
+const Toast = {
+  root: null,
+  queue: [],
+  maxVisible: 3,
+
+  init() { this.root = document.getElementById('toast-root'); },
+
+  show(message, type = 'default', duration = 2800) {
+    if (!this.root) this.init();
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = message;
+    el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    this.root.appendChild(el);
+    Analytics.track('toast_show', { type, message: message.substring(0, 50) });
+    setTimeout(() => {
+      el.classList.add('out');
+      setTimeout(() => el.parentNode && el.parentNode.removeChild(el), 300);
+    }, duration);
+  },
+
+  success(m) { this.show(m, 'success', 2400); },
+  error(m) { this.show(m, 'error', 3200); },
+  info(m) { this.show(m, 'default', 2800); },
+};
+
+/* ============================================================
+   BACKEND LAYER 013: UNDO/REDO MANAGER
+   Supports undo/redo for state changes
+   ============================================================ */
+const UndoManager = (() => {
+  const stack = [];
+  const redoStack = [];
+  const MAX_STACK = 50;
+  let recording = true;
+
+  function push(snapshot, label = '') {
+    if (!recording) return;
+    stack.push({ snapshot: Utils.deepClone(snapshot), label, timestamp: Date.now() });
+    if (stack.length > MAX_STACK) stack.shift();
+    redoStack.length = 0;
+  }
+
+  function canUndo() { return stack.length > 1; }
+  function canRedo() { return redoStack.length > 0; }
+
+  function undo(current) {
+    if (!canUndo()) return null;
+    redoStack.push({ snapshot: Utils.deepClone(current), timestamp: Date.now() });
+    stack.pop();
+    return Utils.deepClone(stack[stack.length - 1].snapshot);
+  }
+
+  function redo(current) {
+    if (!canRedo()) return null;
+    const entry = redoStack.pop();
+    stack.push({ snapshot: Utils.deepClone(current), timestamp: Date.now() });
+    return entry.snapshot;
+  }
+
+  function clear() { stack.length = 0; redoStack.length = 0; }
+  function pause() { recording = false; }
+  function resume() { recording = true; }
+  function size() { return { stack: stack.length, redo: redoStack.length }; }
+
+  return Object.freeze({ push, canUndo, canRedo, undo, redo, clear, pause, resume, size });
+})();
+
+/* ============================================================
+   BACKEND LAYER 014: FORMATTERS
+   Data formatting utilities
+   ============================================================ */
+const Formatters = {
+  marks(n) {
+    if (!Utils.isNum(n)) return '—';
+    return Utils.round(n, 2).toFixed(2);
+  },
+  gp(n) {
+    if (!Utils.isNum(n)) return '—';
+    return n.toFixed(2);
+  },
+  gpa(n) {
+    if (!Utils.isNum(n)) return '0.00';
+    return n.toFixed(2);
+  },
+  percent(n) {
+    if (!Utils.isNum(n)) return '0%';
+    return `${Utils.round(n, 1)}%`;
+  },
+  signed(n, decimals = 2) {
+    if (!Utils.isNum(n)) return '—';
+    return (n >= 0 ? '+' : '') + n.toFixed(decimals);
+  },
+  badgeClass(letter) {
+    if (letter === 'A+') return 'Aplus';
+    if (letter === 'A-') return 'Am';
+    return letter;
+  },
+  boardName(b) { return Utils.capitalize(String(b)); },
+  streamName(s) {
+    const map = { science: 'Science', commerce: 'Commerce', arts: 'Arts / Humanities' };
+    return map[s] || s;
+  },
+  examName(e) { return String(e).toUpperCase(); },
+};
+
+/* ============================================================
+   DATA: Grading scale
+   ============================================================ */
+const GRADING = Object.freeze([
+  Object.freeze({ min: 80, max: 100, letter: 'A+', gp: 5.00, remark: 'Outstanding' }),
+  Object.freeze({ min: 70, max: 79,  letter: 'A',  gp: 4.00, remark: 'Very Good' }),
+  Object.freeze({ min: 60, max: 69,  letter: 'A-', gp: 3.50, remark: 'Good' }),
+  Object.freeze({ min: 50, max: 59,  letter: 'B',  gp: 3.00, remark: 'Satisfactory' }),
+  Object.freeze({ min: 40, max: 49,  letter: 'C',  gp: 2.00, remark: 'Pass' }),
+  Object.freeze({ min: 33, max: 39,  letter: 'D',  gp: 1.00, remark: 'Pass' }),
+  Object.freeze({ min: 0,  max: 32,  letter: 'F',  gp: 0.00, remark: 'Fail' }),
+]);
+
+/* ============================================================
+   BACKEND LAYER 015: GRADE LOOKUP (memoized)
+   ============================================================ */
+const GradeLookup = (() => {
+  const cache = new Map();
+  function lookup(marks) {
+    if (!Utils.isNum(marks)) return null;
+    const key = Math.floor(marks);
+    if (cache.has(key)) return cache.get(key);
+    for (const row of GRADING) {
+      if (marks >= row.min && marks <= row.max) { cache.set(key, row); return row; }
+    }
+    return null;
+  }
+  function stats() { return { cacheSize: cache.size }; }
+  return Object.freeze({ lookup, stats });
+})();
+
+/* ============================================================
+   DATA: Sources
+   ============================================================ */
+const SOURCES = Object.freeze({
+  S1: { id: 'S1', title: 'Official Grading Scale', body: 'Implemented by the Ministry of Education in 2001, applied uniformly by all 11 education boards in Bangladesh.', link: 'https://en.wikipedia.org/wiki/Secondary_School_Certificate#Grading_system', label: 'Wikipedia: SSC Grading' },
+  S2: { id: 'S2', title: 'Denominator = 9 subjects', body: 'GPA divides total grade points by 9 compulsory subjects. Physical Education & Career Education are excluded.', link: 'https://dshe.gov.bd/', label: 'DSHE Bangladesh' },
+  S3: { id: 'S3', title: 'Absolute Fail Rule', body: 'An F in any main or group subject causes overall failure. The board publishes GPA = 0.00.', link: 'http://www.educationboardresults.gov.bd/', label: 'Education Board Results' },
+  S4: { id: 'S4', title: 'Combined Paper Rule', body: 'Bangla (101+102) and English (107+108) are averaged across two papers before grade mapping.', link: 'https://nctb.gov.bd/', label: 'NCTB Bangladesh' },
+  S5: { id: 'S5', title: '4th Subject Bonus', body: 'Bonus = max(0, GP − 2.00). F in 4th subject adds 0 bonus and does not fail the overall exam.', link: 'https://dhakaeducationboard.gov.bd/', label: 'Dhaka Education Board' },
+  S6: { id: 'S6', title: 'Pass Threshold (33 marks)', body: 'Minimum 33 marks per compulsory subject required to pass.', link: 'https://dshe.gov.bd/', label: 'DSHE Bangladesh' },
+  S7: { id: 'S7', title: 'Stream Subject Rules', body: 'Science: Physics, Chemistry, BGS, plus Biology or Higher Math. Commerce: General Science, Accounting, Finance, Business Ent. Arts: General Science, History, Geography, Civics.', link: 'https://nctb.gov.bd/', label: 'NCTB Bangladesh' },
+  S8: { id: 'S8', title: '11 Education Boards', body: 'Dhaka, Chittagong, Rajshahi, Jessore, Comilla, Barisal, Sylhet, Dinajpur, Mymensingh + Madrasah + Technical all use the same scale.', link: 'https://moedu.gov.bd/', label: 'Ministry of Education' },
+  S9: { id: 'S9', title: 'Excluded from GPA', body: 'Physical Education & Health (147) and Career Education (156) are school-assessed and do not contribute to GPA.', link: 'https://dshe.gov.bd/', label: 'DSHE Bangladesh' },
+  S10:{ id: 'S10', title: 'Golden A+ (Cultural)', body: 'Unofficial cultural designation for A+ (80+) in every subject including the 4th.', link: 'https://en.wikipedia.org/wiki/Secondary_School_Certificate', label: 'Wikipedia: SSC' },
+});
+
+/* ============================================================
+   DATA: Main subjects
+   ============================================================ */
+const MAIN_SUBJECTS = Object.freeze([
+  Object.freeze({ id: 'bangla',  name: 'Bangla',                              code: '101+102', combined: true }),
+  Object.freeze({ id: 'english', name: 'English',                             code: '107+108', combined: true }),
+  Object.freeze({ id: 'math',    name: 'Mathematics',                         code: '109' }),
+  Object.freeze({ id: 'ict',     name: 'Information & Communication Technology', code: '154', outOf: 50 }),
+  Object.freeze({ id: 'religion',name: 'Religion & Moral Education',          code: '111–114', dynamic: true }),
+]);
+
+/* ============================================================
+   DATA: Streams
+   ============================================================ */
+const STREAMS = Object.freeze({
+  science: Object.freeze({
+    id: 'science', label: 'Science',
+    description: 'Physics, Chemistry, BGS, plus Biology or Higher Math as group. The other becomes a 4th subject option.',
+    group: Object.freeze([
+      Object.freeze({ id: 'physics',   name: 'Physics',                     code: '136' }),
+      Object.freeze({ id: 'chemistry', name: 'Chemistry',                   code: '137' }),
+      Object.freeze({ id: 'bgs',       name: 'Bangladesh & Global Studies', code: '150' }),
+      Object.freeze({ id: 'bio_hm',    name: 'Biology / Higher Mathematics', code: '138 / 126', streamChoice: true }),
+    ]),
+    getFourthOptions(streamChoice) {
+      if (streamChoice === 'biology') {
+        return [
+          { id: 'fourth_highermath', name: 'Higher Mathematics', code: '126' },
+          { id: 'fourth_agri',       name: 'Agricultural Studies', code: '134' },
+        ];
+      } else {
+        return [
+          { id: 'fourth_biology',    name: 'Biology',              code: '138' },
+          { id: 'fourth_agri',       name: 'Agricultural Studies', code: '134' },
+        ];
+      }
+    },
+    defaultFourth(streamChoice) { return streamChoice === 'biology' ? 'fourth_highermath' : 'fourth_biology'; },
+  }),
+  commerce: Object.freeze({
+    id: 'commerce', label: 'Commerce',
+    description: 'General Science, Accounting, Finance & Banking, Business Entrepreneurship. 4th subject is Agricultural Studies.',
+    group: Object.freeze([
+      Object.freeze({ id: 'gensci',   name: 'General Science',           code: '127' }),
+      Object.freeze({ id: 'accounts', name: 'Accounting',                code: '146' }),
+      Object.freeze({ id: 'finance',  name: 'Finance & Banking',         code: '152' }),
+      Object.freeze({ id: 'business', name: 'Business Entrepreneurship', code: '143' }),
+    ]),
+    getFourthOptions() { return [{ id: 'fourth_agri', name: 'Agricultural Studies', code: '134' }]; },
+    defaultFourth() { return 'fourth_agri'; },
+  }),
+  arts: Object.freeze({
+    id: 'arts', label: 'Arts / Humanities',
+    description: 'General Science, History, Geography & Environment, Civics & Citizenship. 4th subject is Agricultural Studies.',
+    group: Object.freeze([
+      Object.freeze({ id: 'gensci',  name: 'General Science',                code: '127' }),
+      Object.freeze({ id: 'history', name: 'History of Bangladesh & World',  code: '153' }),
+      Object.freeze({ id: 'geo',     name: 'Geography & Environment',        code: '110' }),
+      Object.freeze({ id: 'civics',  name: 'Civics & Citizenship',           code: '140' }),
+    ]),
+    getFourthOptions() { return [{ id: 'fourth_agri', name: 'Agricultural Studies', code: '134' }]; },
+    defaultFourth() { return 'fourth_agri'; },
+  }),
+});
+
+const BOARDS = Object.freeze(['Dhaka','Chittagong','Rajshahi','Jessore','Comilla','Barisal','Sylhet','Dinajpur','Mymensingh','Madrasah','Technical']);
+const RELIGIONS = Object.freeze([
+  { value: 'islam',  name: 'Islam & Moral Education',        code: '111' },
+  { value: 'hindu',  name: 'Hinduism & Moral Education',     code: '112' },
+  { value: 'christ', name: 'Christianity & Moral Education', code: '113' },
+  { value: 'buddha', name: 'Buddhism & Moral Education',     code: '114' },
+]);
+
+/* ============================================================
+   STATE: App state
+   ============================================================ */
+const AppState = {
+  open: false,
+  step: 0,
+  exam: 'ssc',
+  year: new Date().getFullYear(),
+  board: 'Dhaka',
+  religion: 'islam',
+  stream: 'science',
+  streamChoice: 'biology',
+  combinedMode: false,
+  marks: {},
+  fourthSubject: 'fourth_highermath',
+  result: null,
+  sessionId: Utils.uuid(),
+  startedAt: Date.now(),
+};
+
+const STEPS = Object.freeze([
+  Object.freeze({ id: 'exam',   title: 'Choose your exam',     kicker: 'Step 1 of 5' }),
+  Object.freeze({ id: 'config', title: 'Stream & settings',    kicker: 'Step 2 of 5' }),
+  Object.freeze({ id: 'main',   title: 'Main subjects',        kicker: 'Step 3 of 5' }),
+  Object.freeze({ id: 'group',  title: 'Group subjects',       kicker: 'Step 4 of 5' }),
+  Object.freeze({ id: 'fourth', title: '4th subject',          kicker: 'Step 5 of 5' }),
+  Object.freeze({ id: 'result', title: 'Your result',          kicker: 'Complete' }),
+]);
+
+/* ============================================================
+   BACKEND LAYER 016: PERSISTENCE
+   Auto-save state with debouncing
+   ============================================================ */
+const Persistence = {
+  KEY: 'state',
+  VERSION: 4,
+  save: Utils.debounce(() => {
+    const payload = {
+      version: Persistence.VERSION,
+      exam: AppState.exam,
+      year: AppState.year,
+      board: AppState.board,
+      religion: AppState.religion,
+      stream: AppState.stream,
+      streamChoice: AppState.streamChoice,
+      combinedMode: AppState.combinedMode,
+      marks: AppState.marks,
+      fourthSubject: AppState.fourthSubject,
+      savedAt: Date.now(),
+    };
+    Storage.set(Persistence.KEY, payload);
+    EventBus.emit('persistence:save', payload);
+  }, 250),
+
+  load() {
+    const saved = Storage.get(Persistence.KEY, null);
+    if (!saved) return false;
+    if (saved.version !== Persistence.VERSION) {
+      log.warn('Version mismatch, ignoring saved state');
+      return false;
+    }
+    if (saved.exam) AppState.exam = saved.exam;
+    if (saved.year) AppState.year = saved.year;
+    if (saved.board && BOARDS.includes(saved.board)) AppState.board = saved.board;
+    if (saved.religion) AppState.religion = saved.religion;
+    if (saved.stream && STREAMS[saved.stream]) AppState.stream = saved.stream;
+    if (saved.streamChoice) AppState.streamChoice = saved.streamChoice;
+    if (typeof saved.combinedMode === 'boolean') AppState.combinedMode = saved.combinedMode;
+    if (saved.marks && typeof saved.marks === 'object') AppState.marks = saved.marks;
+    if (saved.fourthSubject) AppState.fourthSubject = saved.fourthSubject;
+    const validFourths = STREAMS[AppState.stream].getFourthOptions(AppState.streamChoice).map(o => o.id);
+    if (!validFourths.includes(AppState.fourthSubject)) {
+      AppState.fourthSubject = STREAMS[AppState.stream].defaultFourth(AppState.streamChoice);
+    }
+    log.info('State loaded from persistence');
+    return true;
+  },
+
+  clear() {
+    Storage.remove(Persistence.KEY);
+    EventBus.emit('persistence:clear');
+  },
+
+  exportAll() {
+    return {
+      version: Persistence.VERSION,
+      state: Utils.deepClone(AppState),
+      exportedAt: new Date().toISOString(),
+    };
+  },
+
+  importAll(data) {
+    if (!data || data.version !== Persistence.VERSION) return false;
+    Object.assign(AppState, data.state);
+    Persistence.save.flush();
+    return true;
+  },
+};
+
+/* ============================================================
+   BACKEND LAYER 017: ERROR BOUNDARY
+   Global error handling and reporting
+   ============================================================ */
+const ErrorBoundary = (() => {
+  const errors = [];
+  const MAX_ERRORS = 100;
+
+  function capture(err, context = {}) {
+    const entry = {
+      message: err.message,
+      stack: err.stack,
+      context,
+      timestamp: new Date().toISOString(),
+    };
+    errors.push(entry);
+    if (errors.length > MAX_ERRORS) errors.shift();
+    Analytics.trackError(err, context);
+    log.error(err.message, { stack: err.stack, context });
+  }
+
+  function install() {
+    window.addEventListener('error', (e) => {
+      capture(e.error || new Error(e.message), { type: 'window.error', filename: e.filename, lineno: e.lineno });
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const err = e.reason instanceof Error ? e.reason : new Error(String(e.reason));
+      capture(err, { type: 'unhandledrejection' });
+    });
+  }
+
+  function getAll() { return errors.slice(); }
+  function clear() { errors.length = 0; }
+
+  return Object.freeze({ capture, install, getAll, clear });
+})();
+
+/* ============================================================
+   BACKEND LAYER 018: KEYBOARD SHORTCUTS
+   Global keyboard shortcut manager
+   ============================================================ */
+const Shortcuts = (() => {
+  const shortcuts = new Map();
+
+  function parseCombo(combo) {
+    const parts = combo.toLowerCase().split('+').map(p => p.trim());
+    return {
+      key: parts[parts.length - 1],
+      ctrl: parts.includes('ctrl') || parts.includes('cmd') || parts.includes('meta'),
+      shift: parts.includes('shift'),
+      alt: parts.includes('alt'),
+    };
+  }
+
+  function register(combo, handler, description = '') {
+    const parsed = parseCombo(combo);
+    shortcuts.set(combo, { ...parsed, handler, description });
+  }
+
+  function matches(event, combo) {
+    const key = event.key.toLowerCase();
+    if (key !== combo.key) return false;
+    const ctrl = event.ctrlKey || event.metaKey;
+    if (combo.ctrl !== ctrl) return false;
+    if (combo.shift !== event.shiftKey) return false;
+    if (combo.alt !== event.altKey) return false;
+    return true;
+  }
+
+  function handle(event) {
+    for (const [combo, def] of shortcuts) {
+      if (matches(event, def)) {
+        event.preventDefault();
+        try { def.handler(event); Analytics.track('shortcut', { combo }); }
+        catch (e) { ErrorBoundary.capture(e, { combo }); }
+        return;
+      }
+    }
+  }
+
+  function install() {
+    document.addEventListener('keydown', handle);
+  }
+
+  function list() {
+    const result = [];
+    shortcuts.forEach((def, combo) => result.push({ combo, description: def.description }));
+    return result;
+  }
+
+  return Object.freeze({ register, install, list });
+})();
+
+/* ============================================================
+   BACKEND LAYER 019: DOM HELPERS
+   Safe DOM manipulation utilities
+   ============================================================ */
+const DOM = {
+  $(selector, ctx = document) { return ctx.querySelector(selector); },
+  $$(selector, ctx = document) { return Array.from(ctx.querySelectorAll(selector)); },
+  create(tag, attrs = {}, children = []) {
+    const el = document.createElement(tag);
+    Object.keys(attrs).forEach(key => {
+      if (key === 'class') el.className = attrs[key];
+      else if (key === 'style' && typeof attrs[key] === 'object') Object.assign(el.style, attrs[key]);
+      else if (key.startsWith('on') && typeof attrs[key] === 'function') el.addEventListener(key.substring(2).toLowerCase(), attrs[key]);
+      else el.setAttribute(key, attrs[key]);
+    });
+    children.forEach(child => {
+      if (typeof child === 'string') el.appendChild(document.createTextNode(child));
+      else if (child instanceof Node) el.appendChild(child);
+    });
+    return el;
+  },
+  html(el, content) {
+    if (el) el.innerHTML = content;
+  },
+  text(el, content) {
+    if (el) el.textContent = content;
+  },
+  show(el) { if (el) el.classList.remove('hidden'); },
+  hide(el) { if (el) el.classList.add('hidden'); },
+  toggle(el, force) { if (el) el.classList.toggle('hidden', !force); },
+  addClass(el, cls) { if (el) el.classList.add(...cls.split(' ')); },
+  removeClass(el, cls) { if (el) el.classList.remove(...cls.split(' ')); },
+  hasClass(el, cls) { return el ? el.classList.contains(cls) : false; },
+  attr(el, key, val) {
+    if (!el) return null;
+    if (val === undefined) return el.getAttribute(key);
+    el.setAttribute(key, val);
+  },
+  data(el, key, val) {
+    if (!el) return null;
+    if (val === undefined) return el.dataset[key];
+    el.dataset[key] = val;
+  },
+  on(el, event, handler, options) { if (el) el.addEventListener(event, handler, options); },
+  off(el, event, handler, options) { if (el) el.removeEventListener(event, handler, options); },
+  delegate(parent, event, selector, handler) {
+    if (!parent) return;
+    parent.addEventListener(event, (e) => {
+      const target = e.target.closest(selector);
+      if (target && parent.contains(target)) handler(e, target);
+    });
+  },
+  focus(el) { if (el && typeof el.focus === 'function') el.focus(); },
+  blur(el) { if (el && typeof el.blur === 'function') el.blur(); },
+  scrollIntoView(el, opts = {}) {
+    if (el && typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start', ...opts });
+    }
+  },
+};
+
+/* ============================================================
+   BACKEND LAYER 020: CALCULATOR ENGINE
+   Core GPA computation logic
+   ============================================================ */
+const Calculator = {
+  compute() {
+    Perf.start('compute');
+    const stream = STREAMS[AppState.stream];
+    const allSubjects = [
+      ...MAIN_SUBJECTS.map(s => ({ ...s, kind: 'Main' })),
+      ...stream.group.map(s => ({ ...s, kind: 'Group' })),
+    ];
+
+    const rows = [];
+    let sumGP = 0;
+    let hasFail = false;
+    const failReasons = [];
+
+    for (const sub of allSubjects) {
+      const m = AppState.marks[sub.id];
+      if (!m || m.total == null || !Utils.isNum(m.total)) continue;
+      const grade = GradeLookup.lookup(m.total);
+      if (!grade) continue;
+      rows.push({ id: sub.id, label: getSubjectLabel(sub), code: getSubjectCode(sub), marks: m.total, grade, kind: sub.kind });
+      sumGP += grade.gp;
+      if (grade.gp === 0) { hasFail = true; failReasons.push(`F in ${getSubjectLabel(sub)}`); }
+    }
+
+    let fourthRow = null;
+    let bonus = 0;
+    const fm = AppState.marks.fourth;
+    if (fm && fm.total != null && Utils.isNum(fm.total)) {
+      const fg = GradeLookup.lookup(fm.total);
+      if (fg) {
+        const fourthOptions = stream.getFourthOptions(AppState.streamChoice);
+        const opt = fourthOptions.find(o => o.id === AppState.fourthSubject);
+        fourthRow = { id: 'fourth', label: opt ? opt.name : '4th Subject', code: opt ? opt.code : '—', marks: fm.total, grade: fg, kind: '4th (bonus)' };
+        bonus = Math.max(0, fg.gp - 2.00);
+      }
+    }
+
+    let finalGPA, raw;
+    if (hasFail) { raw = 0; finalGPA = 0; }
+    else { raw = (sumGP + bonus) / 9; finalGPA = Math.min(5, raw); }
+
+    const allAPlus = !hasFail && rows.every(r => r.grade.gp === 5) && (fourthRow ? fourthRow.grade.gp === 5 : true);
+    const isGolden = allAPlus && finalGPA === 5;
+
+    const result = { rows, fourthRow, sumGP: Utils.round(sumGP, 2), bonus: Utils.round(bonus, 2), raw: Utils.round(raw, 4), finalGPA: Utils.round(finalGPA, 2), hasFail, failReasons, isGolden, timestamp: new Date().toISOString() };
+
+    const duration = Perf.end('compute');
+    Analytics.track('gpa_computed', { gpa: finalGPA, stream: AppState.stream, isGolden, hasFail, duration });
+    return result;
+  },
+
+  validate() {
+    const errors = [];
+    MAIN_SUBJECTS.forEach(s => {
+      const m = AppState.marks[s.id];
+      if (!m || m.total == null || !Utils.isNum(m.total)) errors.push(`${getSubjectLabel(s)}: missing`);
+    });
+    STREAMS[AppState.stream].group.forEach(s => {
+      const m = AppState.marks[s.id];
+      if (!m || m.total == null || !Utils.isNum(m.total)) errors.push(`${getSubjectLabel(s)}: missing`);
+    });
+    const fm = AppState.marks.fourth;
+    if (!fm || fm.total == null || !Utils.isNum(fm.total)) errors.push('4th subject: missing');
+    return { valid: errors.length === 0, errors };
+  },
+};
+
+/* ============================================================
+   APP CONTROLLER
+   ============================================================ */
+const App = {
+  el: { root: null, panel: null, container: null, title: null, subtitle: null, backBtn: null },
+  init() {
+    this.el.root = document.getElementById('app');
+    this.el.panel = document.getElementById('panel');
+    this.el.container = document.getElementById('step-container');
+    this.el.title = document.getElementById('app-title');
+    this.el.subtitle = document.getElementById('app-subtitle');
+    this.el.backBtn = document.getElementById('back-btn');
+  },
+  open() {
+    AppState.open = true;
+    this.el.root.classList.add('open');
+    this.el.root.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('scroll-locked');
+    this.render();
+    this.el.panel.scrollTop = 0;
+    Analytics.track('app_open');
+    setTimeout(() => {
+      const first = this.el.container.querySelector('button, input, select, [tabindex="0"]');
+      if (first) first.focus();
+    }, 100);
+  },
+  close() {
+    AppState.open = false;
+    this.el.root.classList.remove('open');
+    this.el.root.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('scroll-locked');
+    Analytics.track('app_close', { step: AppState.step });
+  },
+  goBack() {
+    if (AppState.step === 5) { this.close(); return; }
+    if (AppState.step > 0) {
+      AppState.step--;
+      this.render();
+      this.el.panel.scrollTop = 0;
+      Analytics.track('step_back', { step: AppState.step });
+    } else { this.close(); }
+  },
+  next() {
+    if (this.canAdvance()) {
+      if (AppState.step === 4) AppState.result = Calculator.compute();
+      AppState.step++;
+      this.render();
+      this.el.panel.scrollTop = 0;
+      Analytics.track('step_advance', { step: AppState.step });
+    }
+  },
+  canAdvance() {
+    switch (AppState.step) {
+      case 0: return AppState.exam === 'ssc';
+      case 1: return true;
+      case 2: {
+        const missing = [];
+        MAIN_SUBJECTS.forEach(s => {
+          const m = AppState.marks[s.id];
+          if (!m || m.total == null || !Utils.isNum(m.total)) missing.push(getSubjectLabel(s));
+        });
+        if (missing.length) { Toast.error('Please enter marks for: ' + missing.join(', ')); return false; }
+        return true;
+      }
+      case 3: {
+        const missing = [];
+        STREAMS[AppState.stream].group.forEach(s => {
+          const m = AppState.marks[s.id];
+          if (!m || m.total == null || !Utils.isNum(m.total)) missing.push(getSubjectLabel(s));
+        });
+        if (missing.length) { Toast.error('Please enter marks for: ' + missing.join(', ')); return false; }
+        return true;
+      }
+      case 4: {
+        const m = AppState.marks.fourth;
+        if (!m || m.total == null || !Utils.isNum(m.total)) { Toast.error('Please enter marks for your 4th subject'); return false; }
+        return true;
+      }
+      default: return false;
+    }
+  },
+  reset() {
+    if (!confirm('Reset all your entered marks? This cannot be undone.')) return;
+    AppState.marks = {};
+    AppState.result = null;
+    Persistence.clear();
+    UndoManager.clear();
+    this.render();
+    Toast.show('All marks have been reset');
+    Analytics.track('app_reset');
+  },
+  render() {
+    const step = STEPS[AppState.step];
+    this.el.subtitle.textContent = step.kicker;
+    this.el.title.textContent = step.title === 'Your result' ? 'Your SSC Result' : 'GPA Calculator';
+    Utils.raf(() => {
+      switch (AppState.step) {
+        case 0: this.el.container.innerHTML = StepExam.render(); StepExam.bind(); break;
+        case 1: this.el.container.innerHTML = StepConfig.render(); StepConfig.bind(); break;
+        case 2: this.el.container.innerHTML = StepMain.render(); StepMain.bind(); break;
+        case 3: this.el.container.innerHTML = StepGroup.render(); StepGroup.bind(); break;
+        case 4: this.el.container.innerHTML = StepFourth.render(); StepFourth.bind(); break;
+        case 5: this.el.container.innerHTML = StepResult.render(); StepResult.bind(); break;
+      }
+      EventBus.emit('step:render', { step: AppState.step });
+    });
+  },
+};
+
+function getSubjectLabel(sub) {
+  if (sub.dynamic) { const r = RELIGIONS.find(x => x.value === AppState.religion); return r ? r.name : sub.name; }
+  if (sub.streamChoice && AppState.stream === 'science') return AppState.streamChoice === 'biology' ? 'Biology' : 'Higher Mathematics';
+  return sub.name;
+}
+function getSubjectCode(sub) {
+  if (sub.dynamic) { const r = RELIGIONS.find(x => x.value === AppState.religion); return r ? r.code : sub.code; }
+  if (sub.streamChoice && AppState.stream === 'science') return AppState.streamChoice === 'biology' ? '138' : '126';
+  return sub.code;
+}
+
+function citeHTML(key) {
+  const s = SOURCES[key];
+  if (!s) return '';
+  return `<button type="button" class="cite-chip" data-cite="${s.id}" aria-label="Source: ${Utils.escapeHTML(s.title)}" tabindex="0">i<span class="cite-pop" role="tooltip"><b>[${s.id}] ${Utils.escapeHTML(s.title)}</b><br/>${Utils.escapeHTML(s.body)}<br/><a href="${s.link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); Analytics.track('source_click', { id: '${s.id}' });">${Utils.escapeHTML(s.label)} ↗</a></span></button>`;
+}
+
+/* ============================================================
+   STEP 0: EXAM
+   ============================================================ */
+const StepExam = {
+  render() {
+    return `
+      <div class="fade-up">
+        <div class="step-indicator" role="progressbar">
+          <div class="step-dot active"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+          <span class="step-label">1 / 5</span>
+        </div>
+        <div class="step-heading">
+          <div class="step-kicker">Step 1 of 5</div>
+          <h2 class="step-title">Choose your examination</h2>
+          <p class="step-desc">Select the exam you want to calculate GPA for. SSC is available now. JSC and HSC are coming soon.</p>
+        </div>
+        <div class="selection-grid cols-3" role="radiogroup" aria-label="Examination">
+          <button type="button" class="select-card ${AppState.exam === 'ssc' ? 'selected' : ''}" data-exam="ssc" role="radio" aria-checked="${AppState.exam === 'ssc'}">
+            <div class="select-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+            <span class="select-card-status status-ready">Ready</span>
+            <div class="select-card-title">SSC</div>
+            <div class="select-card-sub">Secondary School Certificate</div>
+            <span class="select-card-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </button>
+          <button type="button" class="select-card disabled" disabled aria-disabled="true" role="radio" aria-checked="false">
+            <div class="select-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <span class="select-card-status status-soon">Coming soon</span>
+            <div class="select-card-title">JSC</div>
+            <div class="select-card-sub">Junior School Certificate</div>
+          </button>
+          <button type="button" class="select-card disabled" disabled aria-disabled="true" role="radio" aria-checked="false">
+            <div class="select-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <span class="select-card-status status-soon">Coming soon</span>
+            <div class="select-card-title">HSC</div>
+            <div class="select-card-sub">Higher Secondary Certificate</div>
+          </button>
+        </div>
+      </div>
+      ${this.footer()}
+    `;
+  },
+  footer() {
+    return `
+      <div class="step-footer">
+        <div class="step-footer-inner">
+          <div class="step-footer-info">Select an exam to continue</div>
+          <div class="step-footer-actions">
+            <button type="button" class="btn btn-primary" onclick="App.next()" ${AppState.exam !== 'ssc' ? 'disabled' : ''}>
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+  bind() {
+    document.querySelectorAll('.select-card[data-exam]').forEach(card => {
+      card.addEventListener('click', () => {
+        AppState.exam = card.dataset.exam;
+        Persistence.save();
+        App.render();
+        Analytics.track('exam_selected', { exam: card.dataset.exam });
+      });
+    });
+  },
+};
+
+/* ============================================================
+   STEP 1: CONFIG
+   ============================================================ */
+const StepConfig = {
+  render() {
+    const yearOptions = this.yearOptions();
+    const boardOptions = BOARDS.map(b => `<option value="${Utils.escapeHTML(b)}" ${AppState.board === b ? 'selected' : ''}>${Utils.escapeHTML(b)}</option>`).join('');
+    const religionOptions = RELIGIONS.map(r => `<option value="${r.value}" ${AppState.religion === r.value ? 'selected' : ''}>${Utils.escapeHTML(r.name)} (${r.code})</option>`).join('');
+    const scienceChoiceHTML = AppState.stream === 'science' ? `
+      <div class="card" style="margin-top:12px; padding:20px;">
+        <div class="form-field">
+          <label class="form-label">Science group choice ${citeHTML('S7')}</label>
+          <div class="form-hint" style="margin-bottom:10px;">Pick Biology or Higher Mathematics as your group subject. The other becomes your 4th subject option along with Agriculture.</div>
+          <div class="segmented" role="radiogroup" aria-label="Science group choice">
+            <button type="button" class="segmented-btn ${AppState.streamChoice === 'biology' ? 'active' : ''}" data-choice="biology" role="radio" aria-checked="${AppState.streamChoice === 'biology'}">Biology</button>
+            <button type="button" class="segmented-btn ${AppState.streamChoice === 'highermath' ? 'active' : ''}" data-choice="highermath" role="radio" aria-checked="${AppState.streamChoice === 'highermath'}">Higher Math</button>
+          </div>
+        </div>
+      </div>
+    ` : '';
+    return `
+      <div class="fade-up">
+        <div class="step-indicator" role="progressbar">
+          <div class="step-dot done"></div><div class="step-dot active"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+          <span class="step-label">2 / 5</span>
+        </div>
+        <div class="step-heading">
+          <div class="step-kicker">Step 2 of 5</div>
+          <h2 class="step-title">Stream & settings</h2>
+          <p class="step-desc">Choose your stream and configure exam details.</p>
+        </div>
+        <div class="selection-grid cols-3" role="radiogroup" aria-label="Stream">
+          <button type="button" class="select-card ${AppState.stream === 'science' ? 'selected' : ''}" data-stream="science" role="radio" aria-checked="${AppState.stream === 'science'}">
+            <div class="select-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5a3 3 0 0 1-3 3 3 3 0 0 1-3-3V3z"/><path d="M6 14h12l-1 7H7l-1-7z"/></svg></div>
+            <div class="select-card-title">Science</div>
+            <div class="select-card-sub">Physics, Chemistry, Biology / Higher Math</div>
+            <span class="select-card-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </button>
+          <button type="button" class="select-card ${AppState.stream === 'commerce' ? 'selected' : ''}" data-stream="commerce" role="radio" aria-checked="${AppState.stream === 'commerce'}">
+            <div class="select-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="select-card-title">Commerce</div>
+            <div class="select-card-sub">Accounting, Finance, Business</div>
+            <span class="select-card-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </button>
+          <button type="button" class="select-card ${AppState.stream === 'arts' ? 'selected' : ''}" data-stream="arts" role="radio" aria-checked="${AppState.stream === 'arts'}">
+            <div class="select-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-5-4.5-9-10-9z"/></svg></div>
+            <div class="select-card-title">Arts / Humanities</div>
+            <div class="select-card-sub">History, Geography, Civics</div>
+            <span class="select-card-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </button>
+        </div>
+        <div class="card" style="margin-top:20px; padding:20px;">
+          <div class="form-grid cols-3">
+            <div class="form-field">
+              <label class="form-label" for="year">Exam year</label>
+              <select class="form-select" id="year" name="year">${yearOptions}</select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="board">Education Board</label>
+              <select class="form-select" id="board" name="board">${boardOptions}</select>
+              <div class="form-hint">All 11 boards use the same scale ${citeHTML('S8')}</div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="religion">Religion subject</label>
+              <select class="form-select" id="religion" name="religion">${religionOptions}</select>
+            </div>
+          </div>
+        </div>
+        ${scienceChoiceHTML}
+        <div class="card" style="margin-top:12px; padding:20px;">
+          <div class="form-field">
+            <label class="form-label">Bangla & English input mode</label>
+            <div class="toggle-row" style="margin-top:8px;">
+              <div class="toggle-row-text">
+                <div class="toggle-row-label">${AppState.combinedMode ? 'Combined (out of 200)' : 'Separate papers (each /100)'}</div>
+                <div class="toggle-row-hint">${AppState.combinedMode ? 'Enter total out of 200. We divide by 2 for grading.' : 'Enter 1st paper + 2nd paper separately. We average them for grading.'} ${citeHTML('S4')}</div>
+              </div>
+              <div class="toggle ${AppState.combinedMode ? 'on' : ''}" id="mode-toggle" role="switch" aria-checked="${AppState.combinedMode}" aria-label="Combined input mode" tabindex="0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      ${this.footer()}
+    `;
+  },
+  footer() {
+    return `
+      <div class="step-footer">
+        <div class="step-footer-inner">
+          <div class="step-footer-info">Stream: ${Utils.escapeHTML(STREAMS[AppState.stream].label)}</div>
+          <div class="step-footer-actions">
+            <button type="button" class="btn btn-primary" onclick="App.next()">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+  yearOptions() {
+    const cur = new Date().getFullYear();
+    let out = '';
+    for (let y = cur + 1; y >= 2000; y--) out += `<option value="${y}" ${AppState.year === y ? 'selected' : ''}>${y}</option>`;
+    return out;
+  },
+  bind() {
+    document.querySelectorAll('.select-card[data-stream]').forEach(card => {
+      card.addEventListener('click', () => {
+        const newStream = card.dataset.stream;
+        if (newStream !== AppState.stream) {
+          AppState.stream = newStream;
+          const mainIds = new Set(MAIN_SUBJECTS.map(s => s.id));
+          const preserved = {};
+          Object.keys(AppState.marks).forEach(k => { if (mainIds.has(k)) preserved[k] = AppState.marks[k]; });
+          AppState.marks = preserved;
+          if (newStream === 'science') AppState.streamChoice = 'biology';
+          AppState.fourthSubject = STREAMS[newStream].defaultFourth(AppState.streamChoice);
+          Persistence.save();
+          App.render();
+          Analytics.track('stream_selected', { stream: newStream });
+        }
+      });
+    });
+    const yearEl = document.getElementById('year');
+    const boardEl = document.getElementById('board');
+    const relEl = document.getElementById('religion');
+    if (yearEl) yearEl.addEventListener('change', e => { AppState.year = Number(e.target.value); Persistence.save(); });
+    if (boardEl) boardEl.addEventListener('change', e => { AppState.board = e.target.value; Persistence.save(); Analytics.track('board_changed', { board: e.target.value }); });
+    if (relEl) relEl.addEventListener('change', e => { AppState.religion = e.target.value; Persistence.save(); });
+    document.querySelectorAll('.segmented-btn[data-choice]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        AppState.streamChoice = btn.dataset.choice;
+        delete AppState.marks.bio_hm;
+        delete AppState.marks.fourth;
+        AppState.fourthSubject = STREAMS.science.defaultFourth(AppState.streamChoice);
+        Persistence.save();
+        App.render();
+        Analytics.track('stream_choice_changed', { choice: btn.dataset.choice });
+      });
+    });
+    const toggle = document.getElementById('mode-toggle');
+    if (toggle) {
+      const handleToggle = () => {
+        AppState.combinedMode = !AppState.combinedMode;
+        ['bangla', 'english'].forEach(id => {
+          const cur = AppState.marks[id] || {};
+          if (AppState.combinedMode) {
+            if (cur.paper1 != null && cur.paper2 != null) { cur.total200 = cur.paper1 + cur.paper2; cur.total = cur.total200 / 2; }
+            delete cur.paper1; delete cur.paper2;
+          } else {
+            if (cur.total200 != null) { cur.paper1 = null; cur.paper2 = null; cur.total = null; }
+            delete cur.total200;
+          }
+          AppState.marks[id] = cur;
+        });
+        Persistence.save();
+        App.render();
+        Analytics.track('mode_toggled', { combined: AppState.combinedMode });
+      };
+      toggle.addEventListener('click', handleToggle);
+      toggle.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); handleToggle(); } });
+    }
+    bindCitationChips(App.el.container);
+  },
+};
+
+/* ============================================================
+   SUBJECT CARD
+   ============================================================ */
+function renderSubjectCard(sub, opts = {}) {
+  const m = AppState.marks[sub.id] || {};
+  const grade = (m.total != null && Utils.isNum(m.total)) ? GradeLookup.lookup(m.total) : null;
+  const isFail = grade && grade.gp === 0;
+  const label = getSubjectLabel(sub);
+  const code = getSubjectCode(sub);
+  const outOf = sub.outOf || 100;
+  const isCombined = sub.combined;
+
+  let gradeBadge = '<span class="grade-badge">—</span>';
+  if (grade) {
+    const badgeClass = Formatters.badgeClass(grade.letter);
+    gradeBadge = `<span class="grade-badge ${badgeClass}">${grade.letter} · ${grade.gp.toFixed(2)}</span>`;
+  }
+
+  let inputs = '';
+  if (isCombined) {
+    if (AppState.combinedMode) {
+      inputs = `
+        <div class="subject-inputs">
+          <label class="form-label" style="font-size:11px;">Total marks (out of 200)</label>
+          <input type="number" class="subject-input" min="0" max="200" step="1" inputmode="numeric"
+                 data-subject="${sub.id}" data-field="total200" value="${m.total200 ?? ''}" placeholder="0–200"
+                 aria-label="Total marks out of 200 for ${Utils.escapeHTML(label)}"/>
+          <div class="subject-avg">Average for grading: <b>${m.total != null ? Utils.round(m.total, 2).toFixed(2) : '—'}</b>/100</div>
+        </div>
+      `;
+    } else {
+      inputs = `
+        <div class="subject-inputs">
+          <div class="subject-input-row">
+            <div>
+              <label class="form-label" style="font-size:11px;">1st Paper /100</label>
+              <input type="number" class="subject-input" min="0" max="100" step="1" inputmode="numeric"
+                     data-subject="${sub.id}" data-field="paper1" value="${m.paper1 ?? ''}" placeholder="0–100"
+                     aria-label="1st paper marks for ${Utils.escapeHTML(label)}"/>
+            </div>
+            <div>
+              <label class="form-label" style="font-size:11px;">2nd Paper /100</label>
+              <input type="number" class="subject-input" min="0" max="100" step="1" inputmode="numeric"
+                     data-subject="${sub.id}" data-field="paper2" value="${m.paper2 ?? ''}" placeholder="0–100"
+                     aria-label="2nd paper marks for ${Utils.escapeHTML(label)}"/>
+            </div>
+          </div>
+          <div class="subject-avg">Average for grading: <b>${m.total != null ? Utils.round(m.total, 2).toFixed(2) : '—'}</b>/100</div>
+        </div>
+      `;
+    }
+  } else if (sub.outOf) {
+    inputs = `
+      <div class="subject-inputs">
+        <label class="form-label" style="font-size:11px;">Marks (out of ${outOf})</label>
+        <input type="number" class="subject-input" min="0" max="${outOf}" step="1" inputmode="numeric"
+               data-subject="${sub.id}" data-field="raw" value="${m.raw ?? ''}" placeholder="0–${outOf}"
+               aria-label="Marks for ${Utils.escapeHTML(label)}"/>
+        <div class="subject-avg">Scaled to /100: <b>${m.total != null ? Utils.round(m.total, 2).toFixed(2) : '—'}</b></div>
+      </div>
+    `;
+  } else {
+    inputs = `
+      <div class="subject-inputs">
+        <label class="form-label" style="font-size:11px;">Marks (out of 100)</label>
+        <input type="number" class="subject-input" min="0" max="100" step="1" inputmode="numeric"
+               data-subject="${sub.id}" data-field="total" value="${m.total ?? ''}" placeholder="0–100"
+               aria-label="Marks for ${Utils.escapeHTML(label)}"/>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="subject-card ${isFail ? 'fail' : ''}" data-card-id="${sub.id}">
+      <div class="subject-head">
+        <div style="min-width:0; flex:1;">
+          <div class="subject-name">${Utils.escapeHTML(label)}</div>
+          <div class="subject-meta">Code ${Utils.escapeHTML(code)}${opts.kind ? ` · ${Utils.escapeHTML(opts.kind)}` : ''}</div>
+        </div>
+        ${gradeBadge}
+      </div>
+      ${inputs}
+    </div>
+  `;
+}
+
+function bindSubjectInputs(container) {
+  const handler = Utils.debounce((e) => {
+    const input = e.target;
+    if (!input.matches || !input.matches('input[data-subject]')) return;
+    handleSubjectInput(input);
+  }, 80);
+  container.addEventListener('input', handler);
+  container.addEventListener('change', handler);
+}
+
+function handleSubjectInput(input) {
+  const id = input.dataset.subject;
+  const field = input.dataset.field;
+  const val = Utils.parseNum(input.value);
+  const cur = AppState.marks[id] || {};
+
+  if (field === 'paper1' || field === 'paper2') {
+    cur[field] = val;
+    const p1 = cur.paper1, p2 = cur.paper2;
+    cur.total = (p1 != null && p2 != null) ? (p1 + p2) / 2 : null;
+  } else if (field === 'total200') {
+    cur.total200 = val;
+    cur.total = val == null ? null : val / 2;
+  } else if (field === 'raw') {
+    cur.raw = val;
+    const allSubs = [...MAIN_SUBJECTS, ...STREAMS[AppState.stream].group];
+    const sub = allSubs.find(s => s.id === id);
+    const outOf = sub && sub.outOf ? sub.outOf : 100;
+    cur.total = val == null ? null : Math.min(100, (val / outOf) * 100);
+  } else if (field === 'total') {
+    cur.total = val;
+  }
+
+  AppState.marks[id] = cur;
+  Persistence.save();
+  updateCardLive(id);
+}
+
+function updateCardLive(id) {
+  const card = document.querySelector(`[data-card-id="${id}"]`);
+  if (!card) return;
+  const m = AppState.marks[id] || {};
+  const grade = (m.total != null && Utils.isNum(m.total)) ? GradeLookup.lookup(m.total) : null;
+  const isFail = grade && grade.gp === 0;
+  const badge = card.querySelector('.grade-badge');
+  if (badge) {
+    if (grade) {
+      const badgeClass = Formatters.badgeClass(grade.letter);
+      badge.className = `grade-badge ${badgeClass}`;
+      badge.textContent = `${grade.letter} · ${grade.gp.toFixed(2)}`;
+    } else {
+      badge.className = 'grade-badge';
+      badge.textContent = '—';
+    }
+  }
+  card.classList.toggle('fail', !!isFail);
+  const avg = card.querySelector('.subject-avg b');
+  if (avg) avg.textContent = m.total != null ? Utils.round(m.total, 2).toFixed(2) : '—';
+}
+
+/* ============================================================
+   STEP 2: MAIN
+   ============================================================ */
+const StepMain = {
+  render() {
+    const cards = MAIN_SUBJECTS.map(s => renderSubjectCard(s, { kind: 'Main' })).join('');
+    return `
+      <div class="fade-up">
+        <div class="step-indicator"><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot active"></div><div class="step-dot"></div><div class="step-dot"></div><span class="step-label">3 / 5</span></div>
+        <div class="step-heading">
+          <div class="step-kicker">Step 3 of 5</div>
+          <h2 class="step-title">Main subjects</h2>
+          <p class="step-desc">Five subjects common to all streams. These contribute directly to your GPA. ${citeHTML('S2')}</p>
+        </div>
+        <div class="section-block">
+          <div class="section-block-head">
+            <div class="section-block-title">Compulsory</div>
+            <div class="section-block-count">${MAIN_SUBJECTS.length} subjects</div>
+          </div>
+          <div class="subject-list cols-2">${cards}</div>
+        </div>
+        <div class="card-soft" style="margin-top:20px; font-size:12px; color:var(--c-ink-soft); line-height:1.5;">
+          <strong style="color:var(--c-ink);">Note:</strong> Physical Education & Health (147) and Career Education (156) are school-assessed and don't affect your GPA. ${citeHTML('S9')}
+        </div>
+      </div>
+      ${this.footer()}
+    `;
+  },
+  footer() {
+    return `
+      <div class="step-footer">
+        <div class="step-footer-inner">
+          <div class="step-footer-info">Fill in all ${MAIN_SUBJECTS.length} main subjects</div>
+          <div class="step-footer-actions">
+            <button type="button" class="btn btn-primary" onclick="App.next()">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+  bind() { bindSubjectInputs(App.el.container); bindCitationChips(App.el.container); },
+};
+
+/* ============================================================
+   STEP 3: GROUP
+   ============================================================ */
+const StepGroup = {
+  render() {
+    const stream = STREAMS[AppState.stream];
+    const cards = stream.group.map(s => renderSubjectCard(s, { kind: 'Group' })).join('');
+    return `
+      <div class="fade-up">
+        <div class="step-indicator"><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot active"></div><div class="step-dot"></div><span class="step-label">4 / 5</span></div>
+        <div class="step-heading">
+          <div class="step-kicker">Step 4 of 5</div>
+          <h2 class="step-title">Group subjects</h2>
+          <p class="step-desc">${Utils.escapeHTML(stream.description)} ${citeHTML('S7')}</p>
+        </div>
+        <div class="section-block">
+          <div class="section-block-head">
+            <div class="section-block-title">${Utils.escapeHTML(stream.label)} stream</div>
+            <div class="section-block-count">${stream.group.length} subjects</div>
+          </div>
+          <div class="subject-list cols-2">${cards}</div>
+        </div>
+      </div>
+      ${this.footer()}
+    `;
+  },
+  footer() {
+    return `
+      <div class="step-footer">
+        <div class="step-footer-inner">
+          <div class="step-footer-info">Fill in all ${STREAMS[AppState.stream].group.length} group subjects</div>
+          <div class="step-footer-actions">
+            <button type="button" class="btn btn-primary" onclick="App.next()">
+              Continue
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+  bind() { bindSubjectInputs(App.el.container); bindCitationChips(App.el.container); },
+};
+
+/* ============================================================
+   STEP 4: FOURTH
+   ============================================================ */
+const StepFourth = {
+  render() {
+    const stream = STREAMS[AppState.stream];
+    const fourthOptions = stream.getFourthOptions(AppState.streamChoice);
+    const options = fourthOptions.map(o => `<option value="${o.id}" ${AppState.fourthSubject === o.id ? 'selected' : ''}>${Utils.escapeHTML(o.name)} (${o.code})</option>`).join('');
+    const m = AppState.marks.fourth || {};
+    const grade = (m.total != null && Utils.isNum(m.total)) ? GradeLookup.lookup(m.total) : null;
+    const bonus = grade ? Math.max(0, grade.gp - 2.00) : null;
+
+    let gradeBadge = '<span class="grade-badge">—</span>';
+    if (grade) {
+      const badgeClass = Formatters.badgeClass(grade.letter);
+      gradeBadge = `<span class="grade-badge ${badgeClass}">${grade.letter} · ${grade.gp.toFixed(2)}</span>`;
+    }
+
+    return `
+      <div class="fade-up">
+        <div class="step-indicator"><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot active"></div><span class="step-label">5 / 5</span></div>
+        <div class="step-heading">
+          <div class="step-kicker">Step 5 of 5</div>
+          <h2 class="step-title">4th subject</h2>
+          <p class="step-desc">Required. Only points above 2.00 contribute as a bonus. An F does not fail you overall. ${citeHTML('S5')}</p>
+        </div>
+        <div class="card" style="padding:20px;">
+          <div class="form-grid cols-2">
+            <div class="form-field">
+              <label class="form-label" for="fourth-select">Choose 4th subject</label>
+              <select class="form-select" id="fourth-select" name="fourth">${options}</select>
+              <div class="form-hint">
+                ${AppState.stream === 'science'
+                  ? (AppState.streamChoice === 'biology' ? 'Since Biology is your group subject, you can choose Higher Math or Agriculture.' : 'Since Higher Math is your group subject, you can choose Biology or Agriculture.')
+                  : 'Agricultural Studies is the standard 4th subject for this stream.'}
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="fourth-input">Marks (out of 100)</label>
+              <input type="number" class="form-input" id="fourth-input" min="0" max="100" step="1" inputmode="numeric" value="${m.total ?? ''}" placeholder="0–100" aria-label="4th subject marks"/>
+            </div>
+          </div>
+        </div>
+        <div class="card-soft" style="margin-top:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <div>
+              <div class="form-label" style="margin-bottom:4px;">Live calculation</div>
+              <div style="font-size:13px; color:var(--c-ink-soft);">Grade: ${gradeBadge}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px; color:var(--c-ink-mute); text-transform:uppercase; letter-spacing:0.04em;">Bonus</div>
+              <div style="font-size:24px; font-weight:700; font-feature-settings:'tnum'; letter-spacing:-0.02em; color:var(--c-ink);">
+                ${bonus != null ? '+' + bonus.toFixed(2) : '—'}
+              </div>
+            </div>
+          </div>
+          <div class="formula-step" style="margin-top:12px; margin-bottom:0;">
+            <div class="formula-step-detail">
+              ${grade ? `max(0, ${grade.gp.toFixed(2)} − 2.00) = ${bonus.toFixed(2)}` : 'Enter marks to see the bonus calculation'}
+            </div>
+          </div>
+        </div>
+      </div>
+      ${this.footer()}
+    `;
+  },
+  footer() {
+    return `
+      <div class="step-footer">
+        <div class="step-footer-inner">
+          <div class="step-footer-info">Almost there</div>
+          <div class="step-footer-actions">
+            <button type="button" class="btn btn-primary" onclick="App.next()">
+              Calculate GPA
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+  bind() {
+    const sel = document.getElementById('fourth-select');
+    const inp = document.getElementById('fourth-input');
+    if (sel) sel.addEventListener('change', e => { AppState.fourthSubject = e.target.value; delete AppState.marks.fourth; Persistence.save(); App.render(); });
+    if (inp) {
+      const handler = Utils.debounce(() => {
+        const val = Utils.parseNum(inp.value);
+        AppState.marks.fourth = { ...(AppState.marks.fourth || {}), total: val };
+        Persistence.save();
+        App.render();
+      }, 200);
+      inp.addEventListener('input', handler);
+      inp.addEventListener('change', handler);
+    }
+    bindCitationChips(App.el.container);
+  },
+};
+
+/* ============================================================
+   STEP 5: RESULT
+   ============================================================ */
+const StepResult = {
+  render() {
+    if (!AppState.result) AppState.result = Calculator.compute();
+    const r = AppState.result;
+    if (!r) return '<div class="card">Unable to compute result.</div>';
+
+    const totalPoints = Utils.round(r.sumGP + r.bonus, 2);
+    let statusHTML = '';
+    if (r.hasFail) statusHTML = `<div class="result-status fail">Failed</div>`;
+    else if (r.isGolden) statusHTML = `<div class="result-status golden">★ Golden A+</div>`;
+    else statusHTML = `<div class="result-status pass">Passed</div>`;
+
+    const rowsHTML = r.rows.map((row, i) => {
+      const badgeClass = Formatters.badgeClass(row.grade.letter);
+      return `
+        <tr class="${row.grade.gp === 0 ? 'fail-row' : ''}">
+          <td class="num" style="color:var(--c-ink-mute);">${i + 1}</td>
+          <td><div style="font-weight:500;">${Utils.escapeHTML(row.label)}</div><div style="font-size:11px; color:var(--c-ink-mute);">${Utils.escapeHTML(row.kind)}</div></td>
+          <td style="color:var(--c-ink-mute); font-size:12px;">${Utils.escapeHTML(row.code)}</td>
+          <td class="num">${Utils.round(row.marks, 2).toFixed(2)}</td>
+          <td><span class="grade-badge ${badgeClass}">${row.grade.letter}</span></td>
+          <td class="num" style="font-weight:600;">${row.grade.gp.toFixed(2)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const fourthHTML = r.fourthRow ? (() => {
+      const badgeClass = Formatters.badgeClass(r.fourthRow.grade.letter);
+      return `
+        <tr class="fourth">
+          <td class="num" style="color:var(--c-ink-mute);">4th</td>
+          <td><div style="font-weight:500;">${Utils.escapeHTML(r.fourthRow.label)} <span class="grade-badge" style="font-size:9px; padding:2px 6px; margin-left:6px;">bonus</span></div><div style="font-size:11px; color:var(--c-ink-mute);">Optional</div></td>
+          <td style="color:var(--c-ink-mute); font-size:12px;">${Utils.escapeHTML(r.fourthRow.code)}</td>
+          <td class="num">${Utils.round(r.fourthRow.marks, 2).toFixed(2)}</td>
+          <td><span class="grade-badge ${badgeClass}">${r.fourthRow.grade.letter}</span></td>
+          <td class="num" style="font-weight:600;">${r.fourthRow.grade.gp.toFixed(2)}</td>
+        </tr>
+      `;
+    })() : '';
+
+    return `
+      <div class="fade-up">
+        <div class="step-indicator"><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot done"></div><span class="step-label">Done</span></div>
+        <div class="result-hero">
+          <div class="result-hero-kicker">
+            <span>Your SSC Result</span>
+            <span class="chip">${Utils.escapeHTML(AppState.board)} Board</span>
+            <span class="chip">${AppState.year}</span>
+            <span class="chip">${Utils.escapeHTML(STREAMS[AppState.stream].label)}</span>
+          </div>
+          <div class="result-gpa ${r.isGolden ? 'golden' : ''}">${r.finalGPA.toFixed(2)}</div>
+          ${statusHTML}
+          <div class="result-meta">
+            <div class="result-meta-item"><div class="result-meta-value">${r.sumGP.toFixed(2)}</div><div class="result-meta-label">Subject sum</div></div>
+            <div class="result-meta-item"><div class="result-meta-value">+${r.bonus.toFixed(2)}</div><div class="result-meta-label">4th bonus</div></div>
+            <div class="result-meta-item"><div class="result-meta-value">${totalPoints.toFixed(2)}</div><div class="result-meta-label">Total points</div></div>
+            <div class="result-meta-item"><div class="result-meta-value">${r.raw.toFixed(4)}</div><div class="result-meta-label">Raw average</div></div>
+          </div>
+          ${r.failReasons.length ? `<div style="margin-top:20px; font-size:13px; color:var(--c-danger); font-weight:500;">${r.failReasons.map(Utils.escapeHTML).join(' · ')} ${citeHTML('S3')}</div>` : ''}
+          ${r.isGolden ? `<div style="margin-top:20px; font-size:13px; color:var(--c-ink-soft); max-width:480px; margin-left:auto; margin-right:auto;">A+ (80+) in every subject, including the 4th. ${citeHTML('S10')}</div>` : ''}
+        </div>
+
+        <div class="result-export">
+          <button type="button" class="btn btn-secondary" onclick="Exporter.printPDF()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print / PDF</button>
+          <button type="button" class="btn btn-secondary" onclick="Exporter.saveJSON()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Save JSON</button>
+          <button type="button" class="btn btn-secondary" onclick="Exporter.saveCSV()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>Save CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="Exporter.copySummary()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy summary</button>
+        </div>
+
+        <div class="result-breakdown">
+          <div class="result-breakdown-head"><div class="result-breakdown-title">Calculation breakdown</div><div class="result-breakdown-sub">Every line cites its source</div></div>
+          <div style="overflow-x:auto;">
+            <table class="result-table">
+              <thead><tr><th class="num">#</th><th>Subject</th><th>Code</th><th class="num">Marks</th><th>Grade</th><th class="num">GP</th></tr></thead>
+              <tbody>${rowsHTML}${fourthHTML}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="result-breakdown">
+          <div class="result-breakdown-head"><div class="result-breakdown-title">Formula steps</div></div>
+          <div class="formula-step">
+            <div class="formula-step-head">
+              <div class="formula-step-label">1. Sum of 9 subject grade points (5 main + 4 group) ${citeHTML('S2')}</div>
+              <div class="formula-step-value">= ${r.sumGP.toFixed(2)}</div>
+            </div>
+            <div class="formula-step-detail">${r.rows.map(x => x.grade.gp.toFixed(2)).join(' + ')} = ${r.sumGP.toFixed(2)}</div>
+          </div>
+          <div class="formula-step">
+            <div class="formula-step-head">
+              <div class="formula-step-label">2. 4th-subject bonus = max(0, GP − 2.00) ${citeHTML('S5')}</div>
+              <div class="formula-step-value">= ${r.bonus.toFixed(2)}</div>
+            </div>
+            <div class="formula-step-detail">${r.fourthRow ? `max(0, ${r.fourthRow.grade.gp.toFixed(2)} − 2.00) = ${r.bonus.toFixed(2)}` : 'No 4th subject'}</div>
+          </div>
+          <div class="formula-step">
+            <div class="formula-step-head">
+              <div class="formula-step-label">3. Total points</div>
+              <div class="formula-step-value">= ${totalPoints.toFixed(2)}</div>
+            </div>
+            <div class="formula-step-detail">${r.sumGP.toFixed(2)} + ${r.bonus.toFixed(2)} = ${totalPoints.toFixed(2)}</div>
+          </div>
+          <div class="formula-step">
+            <div class="formula-step-head">
+              <div class="formula-step-label">4. Divide by 9 ${citeHTML('S2')}</div>
+              <div class="formula-step-value">= ${r.raw.toFixed(4)}</div>
+            </div>
+            <div class="formula-step-detail">${totalPoints.toFixed(2)} ÷ 9 = ${r.raw.toFixed(4)}</div>
+          </div>
+          <div class="formula-step final">
+            <div class="formula-step-head">
+              <div class="formula-step-label">5. Cap at 5.00 ${citeHTML('S1')}</div>
+              <div class="formula-step-value">Final GPA = ${r.finalGPA.toFixed(2)}</div>
+            </div>
+            <div class="formula-step-detail">min(5.00, ${r.raw.toFixed(4)}) = ${r.finalGPA.toFixed(2)}</div>
+          </div>
+        </div>
+
+        <div class="result-breakdown">
+          <div class="result-breakdown-head"><div class="result-breakdown-title">Rules applied</div></div>
+          <div class="rules-grid">
+            <div class="rule-card"><div class="rule-title">Pass threshold ${citeHTML('S6')}</div><div class="rule-desc">Minimum 33 marks per compulsory subject to pass.</div></div>
+            <div class="rule-card"><div class="rule-title">Combined papers ${citeHTML('S4')}</div><div class="rule-desc">Bangla & English are averaged from 1st and 2nd paper before grade mapping.</div></div>
+            <div class="rule-card"><div class="rule-title">Fail propagation ${citeHTML('S3')}</div><div class="rule-desc">An F in any main or group subject sets the overall GPA to 0.00.</div></div>
+            <div class="rule-card"><div class="rule-title">11 boards, same scale ${citeHTML('S8')}</div><div class="rule-desc">All Bangladesh education boards use the same grading system since 2001.</div></div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <button type="button" class="btn btn-ghost" onclick="App.close()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back to home
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="startOver()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Calculate another
+          </button>
+          <button type="button" class="btn btn-primary" onclick="Exporter.printPDF()">Save as PDF</button>
+        </div>
+      </div>
+    `;
+  },
+  bind() { bindCitationChips(App.el.container); },
+};
+
+/* ============================================================
+   CITATION CHIPS
+   ============================================================ */
+function bindCitationChips(container) {
+  if (!container) return;
+  container.querySelectorAll('.cite-chip').forEach(chip => {
+    chip.addEventListener('click', (e) => {
+      e.stopPropagation();
+      container.querySelectorAll('.cite-chip.open').forEach(c => { if (c !== chip) c.classList.remove('open'); });
+      chip.classList.toggle('open');
+      Analytics.track('cite_open', { id: chip.dataset.cite });
+    });
+    chip.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); chip.click(); }
+      if (e.key === 'Escape') chip.classList.remove('open');
+    });
+  });
+}
+
+/* ============================================================
+   BACKEND LAYER 021: EXPORTER
+   Multiple export formats
+   ============================================================ */
+const Exporter = {
+  printPDF() {
+    if (!Features.print) { Toast.error('Printing not supported'); return; }
+    Analytics.track('export_pdf');
+    window.print();
+  },
+
+  saveJSON() {
+    if (!AppState.result) { Toast.error('No result to save'); return; }
+    const data = {
+      meta: {
+        application: 'GPA Calculator',
+        version: '4.0',
+        exam: 'SSC',
+        year: AppState.year,
+        board: AppState.board,
+        stream: STREAMS[AppState.stream].label,
+        streamChoice: AppState.stream === 'science' ? AppState.streamChoice : null,
+        religion: RELIGIONS.find(r => r.value === AppState.religion)?.name || null,
+        generatedAt: new Date().toISOString(),
+        sessionId: AppState.sessionId,
+      },
+      marks: AppState.marks,
+      fourthSubject: AppState.fourthSubject,
+      result: AppState.result,
+    };
+    const filename = `ssc-gpa-${AppState.year}-${AppState.board.toLowerCase().replace(/\s+/g, '-')}.json`;
+    if (Utils.downloadFile(JSON.stringify(data, null, 2), filename, 'application/json')) Toast.success('Data saved as JSON');
+  },
+
+  saveCSV() {
+    if (!AppState.result) { Toast.error('No result to save'); return; }
+    const r = AppState.result;
+    const lines = [
+      'SSC GPA Calculator Result', '',
+      `Board,${AppState.board}`, `Year,${AppState.year}`, `Stream,${STREAMS[AppState.stream].label}`,
+      `Generated,${Utils.formatDateTime(new Date())}`, '',
+      'Subject,Type,Code,Marks,Grade,GP',
+    ];
+    r.rows.forEach(row => lines.push([`"${row.label}"`, row.kind, row.code, Utils.round(row.marks, 2), row.grade.letter, row.grade.gp.toFixed(2)].join(',')));
+    if (r.fourthRow) lines.push([`"${r.fourthRow.label} (4th)"`, '4th (bonus)', r.fourthRow.code, Utils.round(r.fourthRow.marks, 2), r.fourthRow.grade.letter, r.fourthRow.grade.gp.toFixed(2)].join(','));
+    lines.push('', 'Summary', `Subject sum,${r.sumGP.toFixed(2)}`, `4th bonus,+${r.bonus.toFixed(2)}`, `Raw average,${r.raw.toFixed(4)}`, `Final GPA,${r.finalGPA.toFixed(2)}`, `Status,${r.isGolden ? 'Golden A+' : r.hasFail ? 'Failed' : 'Passed'}`);
+    const filename = `ssc-gpa-${AppState.year}-${AppState.board.toLowerCase().replace(/\s+/g, '-')}.csv`;
+    if (Utils.downloadFile(lines.join('\n'), filename, 'text/csv')) Toast.success('Data saved as CSV');
+  },
+
+  saveText() {
+    if (!AppState.result) { Toast.error('No result to save'); return; }
+    const text = this.buildSummaryText();
+    const filename = `ssc-gpa-${AppState.year}-${AppState.board.toLowerCase().replace(/\s+/g, '-')}.txt`;
+    if (Utils.downloadFile(text, filename, 'text/plain')) Toast.success('Data saved as TXT');
+  },
+
+  buildSummaryText() {
+    const r = AppState.result;
+    const lines = [
+      `SSC GPA Result — ${AppState.year}`,
+      `Board: ${AppState.board}`,
+      `Stream: ${STREAMS[AppState.stream].label}`,
+      `Generated: ${Utils.formatDateTime(new Date())}`, '',
+      `Final GPA: ${r.finalGPA.toFixed(2)}${r.isGolden ? ' (Golden A+)' : ''}${r.hasFail ? ' (Failed)' : ''}`, '',
+      'Subjects:',
+      ...r.rows.map(row => `  • ${row.label}: ${Utils.round(row.marks, 2)} (${row.grade.letter}, GP ${row.grade.gp.toFixed(2)})`),
+    ];
+    if (r.fourthRow) lines.push(`  • ${r.fourthRow.label} (4th): ${Utils.round(r.fourthRow.marks, 2)} (${r.fourthRow.grade.letter}, GP ${r.fourthRow.grade.gp.toFixed(2)}, bonus +${r.bonus.toFixed(2)})`);
+    lines.push('', `Calculation: (${r.sumGP.toFixed(2)} + ${r.bonus.toFixed(2)}) ÷ 9 = ${r.raw.toFixed(4)} → capped to ${r.finalGPA.toFixed(2)}`, '', 'Generated by GPA Calculator');
+    return lines.join('\n');
+  },
+
+  copySummary() {
+    if (!AppState.result) { Toast.error('No result to copy'); return; }
+    const text = this.buildSummaryText();
+    Utils.copyToClipboard(text).then(ok => { if (ok) Toast.success('Summary copied'); else Toast.error('Unable to copy'); });
+  },
+};
+
+/* ============================================================
+   BACKEND LAYER 022: INFO MODAL
+   ============================================================ */
+const InfoModal = {
+  init() {
+    const gradingEl = document.getElementById('info-grading');
+    if (gradingEl) {
+      gradingEl.innerHTML = `
+        <div style="overflow-x:auto;">
+          <table class="result-table">
+            <thead><tr><th>Marks</th><th>Grade</th><th class="num">GP</th><th>Remark</th></tr></thead>
+            <tbody>${GRADING.map(g => {
+              const badgeClass = Formatters.badgeClass(g.letter);
+              return `<tr><td class="num">${g.min} – ${g.max}</td><td><span class="grade-badge ${badgeClass}">${g.letter}</span></td><td class="num" style="font-weight:600;">${g.gp.toFixed(2)}</td><td style="color:var(--c-ink-mute); font-size:12px;">${g.remark}</td></tr>`;
+            }).join('')}</tbody>
+          </table>
+        </div>
+      `;
+    }
+    const sourcesEl = document.getElementById('info-sources');
+    if (sourcesEl) {
+      sourcesEl.innerHTML = Object.values(SOURCES).map(s => `
+        <div class="rule-card">
+          <div class="rule-title">[${s.id}] ${Utils.escapeHTML(s.title)}</div>
+          <div class="rule-desc">
+            ${Utils.escapeHTML(s.body)}<br/>
+            <a href="${s.link}" target="_blank" rel="noopener noreferrer" style="color:var(--c-ink); font-size:11px; font-weight:600; display:inline-block; margin-top:4px; text-decoration:underline;">${Utils.escapeHTML(s.label)} ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+  },
+};
+
+/* ============================================================
+   BACKEND LAYER 023: ACCESSIBILITY MANAGER
+   Focus trap, ARIA, reduced motion
+   ============================================================ */
+const Accessibility = (() => {
+  function trapFocus(container) {
+    const focusable = container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    function handleKeydown(e) {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    }
+    container.addEventListener('keydown', handleKeydown);
+    return () => container.removeEventListener('keydown', handleKeydown);
+  }
+
+  function announce(message) {
+    const el = document.getElementById('toast-root');
+    if (!el) return;
+    const live = document.createElement('div');
+    live.setAttribute('role', 'status');
+    live.setAttribute('aria-live', 'polite');
+    live.className = 'sr-only';
+    live.textContent = message;
+    el.appendChild(live);
+    setTimeout(() => live.remove(), 3000);
+  }
+
+  return Object.freeze({ trapFocus, announce });
+})();
+
+/* ============================================================
+   BACKEND LAYER 024: NETWORK MONITOR
+   Online/offline detection
+   ============================================================ */
+const Network = (() => {
+  let online = navigator.onLine;
+  function isOnline() { return online; }
+  function install() {
+    window.addEventListener('online', () => { online = true; Toast.success('Back online'); EventBus.emit('network:online'); });
+    window.addEventListener('offline', () => { online = false; Toast.error('You are offline'); EventBus.emit('network:offline'); });
+  }
+  return Object.freeze({ isOnline, install });
+})();
+
+/* ============================================================
+   BACKEND LAYER 025: VIEWPORT MONITOR
+   Track resize, orientation
+   ============================================================ */
+const Viewport = (() => {
+  let state = {
+    width: window.innerWidth,
+    height: window.innerHeight,
+    orientation: window.innerWidth > window.innerHeight ? 'landscape' : 'portrait',
+    dpr: window.devicePixelRatio || 1,
+  };
+  const handlers = new Set();
+  function install() {
+    window.addEventListener('resize', Utils.debounce(() => {
+      state = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+        orientation: window.innerWidth > window.innerHeight ? 'landscape' : 'portrait',
+        dpr: window.devicePixelRatio || 1,
+      };
+      handlers.forEach(h => { try { h(state); } catch {} });
+      EventBus.emit('viewport:resize', state);
+    }, 200));
+  }
+  function get() { return { ...state }; }
+  function onChange(handler) { handlers.add(handler); return () => handlers.delete(handler); }
+  function isMobile() { return state.width < 768; }
+  function isTablet() { return state.width >= 768 && state.width < 1024; }
+  function isDesktop() { return state.width >= 1024; }
+  return Object.freeze({ install, get, onChange, isMobile, isTablet, isDesktop });
+})();
+
+/* ============================================================
+   GLOBALS
+   ============================================================ */
+function openApp() { App.open(); }
+function closeApp() { App.close(); }
+function handleBrandClick(e) { if (AppState.open) { e.preventDefault(); App.close(); return false; } return true; }
+function goBack() { App.goBack(); }
+function resetApp() { App.reset(); }
+function toggleInfo() {
+  const modal = document.getElementById('info-modal');
+  if (modal.classList.contains('open')) {
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('scroll-locked');
+  } else {
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('scroll-locked');
+    Analytics.track('info_modal_open');
+  }
+}
+function startOver() {
+  if (!confirm('Start a new calculation? Your current marks will be cleared.')) return;
+  AppState.marks = {}; AppState.result = null; AppState.step = 2;
+  Persistence.clear(); App.render(); App.el.panel.scrollTop = 0;
+  Analytics.track('start_over');
+}
+
+/* ============================================================
+   KEYBOARD HANDLERS
+   ============================================================ */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('info-modal').classList.contains('open')) { toggleInfo(); return; }
+    if (AppState.open) App.goBack();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.cite-chip')) document.querySelectorAll('.cite-chip.open').forEach(c => c.classList.remove('open'));
+});
+
+document.addEventListener('touchstart', (e) => {
+  const chip = e.target.closest('.cite-chip');
+  if (chip) {
+    if (e.target.tagName === 'A') return;
+    e.preventDefault();
+    document.querySelectorAll('.cite-chip.open').forEach(c => { if (c !== chip) c.classList.remove('open'); });
+    chip.classList.toggle('open');
+  }
+}, { passive: false });
+
+/* ============================================================
+   VISIBILITY & LIFECYCLE
+   ============================================================ */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    if (Persistence.save.flush) Persistence.save.flush();
+    Analytics.track('page_hide');
+  } else {
+    Analytics.track('page_show');
+  }
+});
+
+window.addEventListener('beforeunload', (e) => {
+  if (AppState.open && Object.keys(AppState.marks).length > 0 && AppState.step < 5) {
+    e.preventDefault(); e.returnValue = '';
+  }
+});
+
+window.addEventListener('pagehide', () => {
+  if (Features.localStorage) {
+    try {
+      localStorage.setItem('gpa-calc-v4:state', JSON.stringify({
+        version: 4,
+        exam: AppState.exam, year: AppState.year, board: AppState.board,
+        religion: AppState.religion, stream: AppState.stream,
+        streamChoice: AppState.streamChoice, combinedMode: AppState.combinedMode,
+        marks: AppState.marks, fourthSubject: AppState.fourthSubject,
+      }));
+    } catch {}
+  }
+  Analytics.track('page_hide_full');
+});
+
+/* ============================================================
+   ERROR HANDLERS
+   ============================================================ */
+ErrorBoundary.install();
+
+/* ============================================================
+   BOOT SEQUENCE
+   ============================================================ */
+(function boot() {
+  Perf.mark('boot-start');
+  App.init();
+  Toast.init();
+  Persistence.load();
+  InfoModal.init();
+  Network.install();
+  Viewport.install();
+  const stream = STREAMS[AppState.stream];
+  const validFourths = stream.getFourthOptions(AppState.streamChoice).map(o => o.id);
+  if (!validFourths.includes(AppState.fourthSubject)) AppState.fourthSubject = stream.defaultFourth(AppState.streamChoice);
+  Perf.mark('boot-end');
+  const duration = Perf.measure('boot', 'boot-start', 'boot-end');
+  Analytics.trackTiming('boot', duration);
+  log.info('App booted', { duration });
+})();
+</script>
+</body>
+</html>
+
